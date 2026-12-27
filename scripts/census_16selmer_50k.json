@@ -1,0 +1,322 @@
+{
+  "2113": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 5.0,
+    "bb": 0.01,
+    "err": null
+  },
+  "2593": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 8.1,
+    "bb": 0.01,
+    "err": null
+  },
+  "4273": {
+    "ct16": 1,
+    "expected": 1,
+    "status": "PASS",
+    "sec": 54.2,
+    "bb": 0.01,
+    "err": null
+  },
+  "4801": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 51.3,
+    "bb": 0.01,
+    "err": null
+  },
+  "4969": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 19.1,
+    "bb": 0.01,
+    "err": null
+  },
+  "5233": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 55.7,
+    "bb": 0.01,
+    "err": null
+  },
+  "5641": {
+    "ct16": 1,
+    "expected": 1,
+    "status": "PASS",
+    "sec": 24.0,
+    "bb": 0.01,
+    "err": null
+  },
+  "8089": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 18.6,
+    "bb": 0.01,
+    "err": null
+  },
+  "10009": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 24.9,
+    "bb": 0.01,
+    "err": null
+  },
+  "11353": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 45.1,
+    "bb": 0.01,
+    "err": null
+  },
+  "14449": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 22.5,
+    "bb": 0.01,
+    "err": null
+  },
+  "15361": {
+    "ct16": 1,
+    "expected": 1,
+    "status": "PASS",
+    "sec": 57.3,
+    "bb": 0.01,
+    "err": null
+  },
+  "18313": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 54.5,
+    "bb": 0.01,
+    "err": null
+  },
+  "19081": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 86.5,
+    "bb": 0.01,
+    "err": null
+  },
+  "19753": {
+    "ct16": 1,
+    "expected": 1,
+    "status": "PASS",
+    "sec": 243.7,
+    "bb": 0.01,
+    "err": null
+  },
+  "20233": {
+    "ct16": 1,
+    "expected": 1,
+    "status": "PASS",
+    "sec": 86.4,
+    "bb": 0.01,
+    "err": null
+  },
+  "20641": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 46.6,
+    "bb": 0.01,
+    "err": null
+  },
+  "21601": {
+    "ct16": 1,
+    "expected": 1,
+    "status": "PASS",
+    "sec": 38.7,
+    "bb": 0.01,
+    "err": null
+  },
+  "23689": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 31.6,
+    "bb": 0.01,
+    "err": null
+  },
+  "26713": {
+    "ct16": 1,
+    "expected": 1,
+    "status": "PASS",
+    "sec": 69.4,
+    "bb": 0.01,
+    "err": null
+  },
+  "27409": {
+    "ct16": 1,
+    "expected": 1,
+    "status": "PASS",
+    "sec": 71.0,
+    "bb": 0.01,
+    "err": null
+  },
+  "27529": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 67.1,
+    "bb": 0.01,
+    "err": null
+  },
+  "31081": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 64.0,
+    "bb": 0.01,
+    "err": null
+  },
+  "31153": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 60.6,
+    "bb": 0.01,
+    "err": null
+  },
+  "31849": {
+    "ct16": 1,
+    "expected": 1,
+    "status": "PASS",
+    "sec": 297.6,
+    "bb": 0.01,
+    "err": null
+  },
+  "33289": {
+    "ct16": 1,
+    "expected": 1,
+    "status": "PASS",
+    "sec": 141.3,
+    "bb": 0.01,
+    "err": null
+  },
+  "33769": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 79.7,
+    "bb": 0.01,
+    "err": null
+  },
+  "34129": {
+    "ct16": 1,
+    "expected": 1,
+    "status": "PASS",
+    "sec": 74.5,
+    "bb": 0.01,
+    "err": null
+  },
+  "34513": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 187.0,
+    "bb": 0.01,
+    "err": null
+  },
+  "35593": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 166.5,
+    "bb": 0.01,
+    "err": null
+  },
+  "36529": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 391.4,
+    "bb": 0.01,
+    "err": null
+  },
+  "38329": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 125.3,
+    "bb": 0.01,
+    "err": null
+  },
+  "39241": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 162.9,
+    "bb": 0.01,
+    "err": null
+  },
+  "41761": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 46.67,
+    "bb": 0.01,
+    "err": null
+  },
+  "42073": {
+    "ct16": 1,
+    "expected": 1,
+    "status": "PASS",
+    "sec": 305.28,
+    "bb": 0.01,
+    "err": null
+  },
+  "42409": {
+    "ct16": -1,
+    "expected": -1,
+    "status": "PASS",
+    "sec": 79.8,
+    "bb": 0.01,
+    "err": null
+  },
+  "44281": {
+    "ct16": 1,
+    "expected": 1,
+    "status": "PASS",
+    "sec": 165.0,
+    "bb": 0.01,
+    "err": null
+  },
+  "46273": {
+    "ct16": 1,
+    "expected": 1,
+    "status": "PASS",
+    "sec": 235.0,
+    "bb": 0.01,
+    "err": null
+  },
+  "47353": {
+    "ct16": 1,
+    "expected": 1,
+    "status": "PASS",
+    "sec": 63.6,
+    "bb": 0.01,
+    "err": null
+  },
+  "47713": {
+    "ct16": 1,
+    "expected": 1,
+    "status": "PASS",
+    "sec": 106.5,
+    "bb": 0.01,
+    "err": null
+  }
+}

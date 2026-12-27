@@ -1,0 +1,493 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,
+  pdftitle={Explicit 16-Selmer Descent, Closed-Form Quartic Splitting, and Order-16 Elements of Sha on Twin-Prime and Thickened Frey Elliptic Curves},
+  pdfauthor={Leonardo Arzeno}]{hyperref}
+
+\numberwithin{equation}{section}
+\emergencystretch=1.5em
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\Sel}{\mathrm{Sel}}
+\newcommand{\CT}{\mathrm{CT}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title[Explicit $16$-Selmer Descent and Order-$16$ Elements of {$\Sha$} on Frey Curves]{Explicit $16$-Selmer Descent, Closed-Form Quartic Splitting,\\
+and Order-$16$ Elements of $\mathrm{Sha}$ on Twin-Prime\\
+and Thickened Frey Elliptic Curves}
+
+\author{Leonardo Arzeno}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-0536-4673}{0009-0006-0536-4673}. Standalone companion verification scripts \texttt{verify\_artigo9\_16selmer.py}, \texttt{run\_16selmer.py}, \texttt{certify\_C8\_all16\_full.py}, \texttt{certify\_a3\_all24\_selfake.py}, and \texttt{certify\_rank1\_odd\_365.py} accompany this manuscript. AI coding and writing assistants were used during computation, code generation, and manuscript drafting; all theorems, proofs, and computational certificates were independently audited and verified.}
+\date{December 27, 2026}
+
+\subjclass[2020]{Primary 11G05; Secondary 11G40, 11R16, 11Y50}
+\keywords{Twin-prime elliptic curves, thickened Frey curves, $16$-Selmer groups, explicit $8$-descent, Stamminger coverings, Cassels--Tate pairing, Tate--Shafarevich group, Hasse principle counterexamples}
+
+\begin{document}
+
+\begin{abstract}
+Let $E_p : y^2 = x(x - 2)(x - p)$ be the twin-prime elliptic curve associated with a twin-prime pair $(q, p) = (p - 2, p)$, $p \ge 7$, and more generally let $E^{(p, q_0)} : y^2 = x(x - p)(x + 2q_0)$ be the thickened Frey curve attached to an odd prime triple $(p, q_0, r = p + 2q_0)$. In~\cite{Arzeno2026A7,Arzeno2026A8}, explicit $4$- and $8$-Selmer descents resolved $125/165$ ($75.76\%$) of $p \equiv 1 \pmod 8$, $p \le 50{,}000$~\cite{Joshi2025,Chen2026}, leaving $40$ curves with $\Sha(E_p/\Q)[2^\infty] \supseteq (\Z/8\Z)^2$ or $\operatorname{rank} E_p(\Q) = 2$.
+
+We push explicit descent on $E_p$ and $E^{(p, q_0)}$ to purely algebraic $16$-Selmer descent and explicit Stamminger $8$-coverings $C_8^\pm \subset \PP^3_\Q$ of the $2$-isogenous curve $E'_p$, without assuming GRH, BSD, or any open conjecture:
+\begin{enumerate}
+  \item \emph{Closed-form $\Q(i)$-splitting and $\alpha$-cancellation (Theorem~\ref{thm:L4}):} On both $E_p$ ($q_0 = 1$, $r = p$) and the Law~1 cells of $E^{(p, q_0)}$, the universal binary quartic $g_2^{(q_0)}(u, v)$ of $E'^{(p, q_0)}$ has exact discriminant $\Delta_t = -16p^2$ in $t = u - u^{-1}$ and defines $L_4^{(q_0)} = \Q(i, \sqrt{(1 + i)\overline{\pi_{q_0}}\pi_r})$ ($q_0 = |\pi_{q_0}|^2$, $r = |\pi_r|^2$), ramified at most above $\{2, q_0, r\}$---hence \emph{unramified at $p$} and at every odd prime $\ell \mid \alpha_{q_0}$ with $\ell \nmid q_0 r$ (for $q_0 = 1$, $a, b > 0$, $\gcd(r, \alpha) = 1$ automatically and $N_{L_4/\Q}((1 + i) + \sqrt{(1 + i)(a + bi)}) = 2\alpha$ cancels all prime factors of $\alpha$).
+  \item \emph{Purely algebraic $16$-Selmer descent on $E_p$ (Theorem~\ref{thm:16selmer}):} From a $4$-covering $D_2 = \{F_2 = G_2 = 0\} \subset \PP^3_\Q$ of $E'_p$ and a $K$-rational pushout quadric $f_K$ over $K = \Q(\sqrt{2p})$, the étale-algebra $\Q \times K$ Weil-pairing decomposition (Lemma~\ref{lem:ct16_etale}) yields $\CT_{16}(E_p) = \langle [D_2], e'_1 \rangle_{\CT(E'_p)} = \prod_{w \mid K}(f_K(P_v), q\alpha_1^-)_{K_w}$ ($P_v \in D_2(\Q_v)$), with every algebraic identity self-verified exactly (free of GRH and $L$-functions). Across all $40$ surviving curves for $p \le 50{,}000$, $24$ have $\CT_{16} = -1$ (proving $\operatorname{rank} E_p(\Q) = 0$ and $\Sha(E_p/\Q)[2^\infty] \cong (\Z/8\Z)^2$), all $14$ analytic-rank-$2$ curves of~\cite[Table~5.2.2]{Joshi2025} have $\CT_{16} = +1$, and only $p = 19753, 27409$ survive with $a \ge 4$.   Purely algebraic rank-$0$ resolution in $p \equiv 1 \pmod 8$ rises from $125/165$ ($75.76\%$) to $\mathbf{149/165}$ ($\mathbf{90.30\%}$), and purely algebraic $2^\infty$-Selmer corank resolution across all $704$ twin primes $7 \le p \le 50{,}000$ reaches $\mathbf{702/704}$ ($\mathbf{99.72\%}$). Moreover, on \emph{all} $24/24$ primes with $a = 3$, \texttt{bnfcertify}~$= 1$ with certified complete local images ($\#\operatorname{im}_v = \sqrt{\#H_v}$) independently proves $|\Sel_{\mathrm{fake}}^{(2)}(D_2/\Q)| = 0$.
+    \item \emph{Explicit Stamminger $8$-coverings $C_8^\pm \subset \PP^3_\Q$ and order-$16$ elements of $\Sha$ (Theorem~\ref{thm:C8}, Corollary~\ref{cor:100pct}):} For $p = 19753$ and $p = 27409$, certified complete local images yield $|\Sel_{\mathrm{fake}}^{(2)}(D_2/\Q)| = 4$ (\cite[Cor.~6.2.7]{Stamminger2005}) and $8$ fixed everywhere-locally-soluble coverings $C_8^\pm \subset \PP^3_\Q$ per prime ($16$ total, both signs certified $2$-adically by Hensel;~\cite[Cor.~6.2.8]{Stamminger2005}). With $L(E_p, 1) > 0$ via Gross--Zagier--Kolyvagin and $\CT_{16} = +1$, we obtain unconditionally $\operatorname{rank} E_p(\Q) = 0$, $\Sha(E'_p/\Q)[2^\infty] \supseteq (\Z/8\Z)^2$, $\Sha(E_p/\Q)[2^\infty] \supseteq (\Z/16\Z)^2$ ($\#\Sha_{\mathrm{an}} = 256$), and $C_8^\pm(\Q) = \emptyset$ ($16$ explicit Hasse-principle counterexamples in $\PP^3_\Q$ for order-$8$ elements of $\Sha(E'_p/\Q)$). Unconditionally (without BSD), we determine all $\mathbf{165/165}$ ($100\%$) exact Mordell--Weil ranks in $p \equiv 1 \pmod 8$, $p \le 50{,}000$ ($151$ rank~$0$ and $14$ rank~$2$, including new high-height second generators on $p = 31849, 34129, 47713$ found via CFS-minimized $4$-coverings of $E'_p$) and---combining with $174$ curves in $p \equiv 7 \pmod 8$ and $365$ curves in $p \equiv 3, 5 \pmod 8$ ($71$ explicit points + $294$ via Gross--Zagier--Kolyvagin with $L'(E_p, 1) \ge 2.199 > 0$)---all $\mathbf{704/704}$ ($\mathbf{100\%}$) exact Mordell--Weil ranks and coranks across $7 \le p \le 50{,}000$.
+  \item \emph{Universal $E_p[4]$ action, local Kummer extensions, and $32$-Selmer reduction (Proposition~\ref{prop:32selmer}):} We exhibit the universal $\Gal(\Q(E_p[4])/\Q)$-matrices, verify the local Kummer-killing extensions $E_w$, prove $(\gamma_0 \pm S) f_K(r(y)) = 2(h_K^\pm(y))^2$ on $C_8^\pm$ and $\langle [C_8^\pm], e'_1 \rangle_{\CT} = \langle [D_2], [D_1] \rangle_{\CT}$, and isolate the remaining $M_4$/$M_8$ trivialization obstruction.
+  \item \emph{Transfer to $E^{(p, q_0)}$ (Theorem~\ref{thm:thick}):} Verified on all $24/24$ test triples across $q_0 \in \{5, 13, 17, 29, 37, 41\}$, identifying $19$ curves with analytic $a_{\mathrm{an}} = 2$ ($\#\Sha_{\mathrm{an}} = 16$) and the first thickened analytic $a_{\mathrm{an}} = 3$ ($16$-Selmer target) curve $(7927, 5, 7937)$ ($N = 10{,}066{,}655{,}840$, $\#\Sha_{\mathrm{an}} = 64$, $L_4^{(5)} = \Q(i, \sqrt{271 - 77i})$).
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+%==============================================================================
+\section{Introduction and main results}\label{sec:intro}
+%==============================================================================
+
+Let $(q, p) = (p - 2, p)$ be a twin-prime pair with $p \ge 7$, and consider the twin-prime elliptic curve
+\begin{equation}\label{eq:Ep}
+  E_p \;:\; y^2 \;=\; x(x - 2)(x - p), \qquad N(E_p) = 32pq, \qquad \Delta(E_p) = 64 p^2 q^2.
+\end{equation}
+More generally, for an odd prime triple $(p, q_0, r = p + 2q_0)$, the thickened Frey curve of~\cite{Arzeno2026A7} is
+\begin{equation}\label{eq:Epq0}
+  E^{(p, q_0)} \;:\; y^2 \;=\; x(x - p)(x + 2q_0) \;\cong\; X(X - 2q_0)(X - r) \quad (x = X - 2q_0),
+\end{equation}
+which specializes to~\eqref{eq:Ep} at $q_0 = 1$ (with the relabeling $(p, r) \leftrightarrow (q, p)$). By Qiu--Zhang~\cite{QiuZhang2001}, Hatley~\cite{Hatley2009}, Joshi~\cite{Joshi2025}, and Chen~\cite{Chen2026}, $2$-descent determines the $2^\infty$-Selmer corank $\rho_2(E_p) := \operatorname{corank}_{\Z_2}\Sel_{2^\infty}(E_p/\Q)$ to be $0$ for $p \equiv 7 \pmod 8$ and $1$ for $p \equiv 3, 5 \pmod 8$, while $p \equiv 1 \pmod 8$ has $s_2(E_p) := \dim_{\F_2}\Sel_2(E_p/\Q) - 2 = 2$ and $\rho_2(E_p) \in \{0, 2\}$. In~\cite{Arzeno2026A8}, explicit $4$-Selmer (Barrucand--Cohn reciprocity $\langle e_1, e_2 \rangle_{\CT(E_p)} = (-4/p)_8 = +1 \iff p = x^2 + 32y^2$) and $8$-Selmer via the rational $2$-isogeny $\phi : E_p \to E'_p$, where
+\begin{equation}\label{eq:Ep_prime}
+  E'_p \;:\; Y^2 \;=\; X\bigl(X^2 + 2(p + 2)X + q^2\bigr),
+\end{equation}
+proved $\operatorname{rank} E_p(\Q) = 0$ unconditionally on $125/165$ ($75.76\%$) of all twin primes $p \equiv 1 \pmod 8$, $p \le 50{,}000$ ($82$ with $a = 1$, $\Sha[2^\infty] \cong (\Z/2\Z)^2$; $43$ with $a = 2$, $\Sha[2^\infty] \cong (\Z/4\Z)^2$), leaving exactly $40$ curves where $\Sha(E_p/\Q)[2^\infty] \cong (\Z/2^a\Z)^2$ ($a \ge 3$) or $\operatorname{rank} E_p(\Q) = 2$.
+
+In the general literature on explicit descent for elliptic curves with full rational $2$-torsion, Fisher~\cite{Fisher2017} carried the $2$-isogeny tower to a sixth descent corresponding to $8$-descent on $E$, while Stamminger~\cite{Stamminger2005} introduced explicit $8$-descent producing equations in $\PP^3_\Q$ for elements of order~$8$ in $\Sha(E/\Q)$. The central idea of the present paper is to stack the rational $2$-isogeny $\phi : E_p \to E'_p$ (which shifts $\Sha(E_p)[2^\infty] \cong (\Z/2^a\Z)^2$ down to $\Sha(E'_p)[2^\infty] \cong (\Z/2^{a-1}\Z)^2$ whenever $a \ge 2$) beneath both the $(4, 2)$ Cassels--Tate pairing on $E'_p$ (realizing purely algebraic \emph{$16$-Selmer} on $E_p$) and Stamminger's explicit $8$-descent on $E'_p$ (realizing explicit \emph{order-$16$ elements} of $\Sha(E_p/\Q)$).
+
+\begin{theorem}[Closed-form $\Q(i)$-splitting and $\alpha$-cancellation of $g_2^{(q_0)}$]\label{thm:L4}
+Let $(p, q_0, r = p + 2q_0)$ be either a twin-prime pair ($q_0 = 1$, $p \equiv 7 \pmod 8$, $r = p + 2 \equiv 1 \pmod 8$ with $r = x^2 + 32y^2$) or an odd prime triple in the Law~$1$ cells of~\cite{Arzeno2026A7} ($p \equiv 7 \pmod 8$, $q_0 \equiv 1, 5 \pmod 8$, $(p/q_0) = -1$, and $-(2/r)_4(-1)^{(p-7)/8} = +1$). Write $q_0 = |\pi_{q_0}|^2$ ($\pi_1 = 1$) and $r = |\pi_r|^2$ with $\pi_{q_0} = a_0 + b_0 i$, $\pi_r = a_r + b_r i \in \Z[i]$ ($a_0, a_r$ odd, $b_0, b_r$ even), set $A + B i := \pi_{q_0}\pi_r$, $A_1 := A - B$, $B_1 := -(A + B)$, $\alpha_{q_0} := r + 2q_0 + 2B_1$, and $\beta_{q_0} := r + 2q_0 - 2B_1$. Then:
+\begin{enumerate}
+  \item The universal conic-free binary quartic
+  \begin{equation}\label{eq:g2_q0}
+    g_2^{(q_0)}(u, v) \;=\; \alpha_{q_0}(u^2 - v^2)^2 + 8 A_1 u v (u^2 - v^2) + 4 \beta_{q_0} u^2 v^2
+  \end{equation}
+  has exact Weierstrass invariants $I = 16(4(r + 2q_0)^2 - 3p^2)$ and $J = 128(r + 2q_0)(9p^2 - 8(r + 2q_0)^2)$ matching the $2$-isogenous curve $E'^{(p, q_0)} : Y^2 = X(X^2 + 2(r + 2q_0)X + p^2)$.
+  \item Under the order-$4$ symmetry $(u, v) \mapsto (-v, u)$, setting $t := u - u^{-1}$ gives
+  \[
+    \frac{g_2^{(q_0)}(u, 1)}{u^2} \;=\; \alpha_{q_0} t^2 + 8 A_1 t + 4 \beta_{q_0},
+  \]
+  whose exact discriminant is $\Delta_t = -16p^2$. Hence $t = (-4A_1 \pm 2 i p)/\alpha_{q_0} \in \Q(i)$, and setting $d_4^{(q_0)} := \alpha_{q_0}^2(t^2 + 4)/4 = (4A_1^2 - p^2 + \alpha_{q_0}^2) - 4A_1 p\, i \in \Z[i]$, we have the exact norm identity
+  \begin{equation}\label{eq:norm_d4}
+    N_{\Q(i)/\Q}\!\bigl(d_4^{(q_0)}\bigr) \;=\; 32\, q_0 r\, \alpha_{q_0}^2.
+  \end{equation}
+  In particular, the quartic field $L_4^{(q_0)} := \Q[u]/(g_2^{(q_0)}(u, 1))$ equals
+  \begin{equation}\label{eq:L4_field}
+    L_4^{(q_0)} \;=\; \Q\!\Bigl(i,\;\sqrt{(1 + i)\,\overline{\pi_{q_0}}\,\pi_r}\Bigr),
+  \end{equation}
+  which has degree~$4$ over~$\Q$ and ramifies at most above $\{2, q_0, r\}$; in particular, it is \emph{completely unramified at $p$ and at every odd prime $\ell \mid \alpha_{q_0}$ with $\ell \nmid q_0 r$} (note that for $q_0 > 1$, $q_0$ may divide $\alpha_{q_0}$, as in $(p, q_0, r) = (607, 5, 617)$ with $\alpha_5 = 545 = 5 \cdot 109$, whereas for $q_0 = 1$ with $a, b > 0$ we always have $\gcd(r, \alpha) = 1$, so $L_4$ is unramified at every odd prime dividing $\alpha$). Its Galois closure $L_4^{(q_0)}(\sqrt{2q_0 r})$ has Galois group $D_4$ and contains the $8$-Selmer base field $K_{q_0} = \Q(\sqrt{2q_0 r})$.
+  \item On the pure twin-prime slice $q_0 = 1$ (writing $p_{\mathrm{twin}} = r = a^2 + b^2$, $q_{\mathrm{twin}} = p = r - 2$, $\alpha = (a-1)^2 + (b-1)^2$, $\omega := (1 + i)(a + bi)$), the following polynomial identities hold identically in $\Z[a, b, i]$:
+  \begin{align}
+    d_4 &\;=\; 4\,(1 + i)(a + bi)\bigl((b - 1) + (a - 1)i\bigr)^2, \label{eq:d4_twin}\\
+    N_{L_4/\Q(i)}\!\Bigl((1 + i) + \sqrt{\omega}\Bigr) &\;=\; (1 - i)\bigl((b - 1) - (a - 1)i\bigr), \qquad
+    N_{L_4/\Q}\!\Bigl((1 + i) + \sqrt{\omega}\Bigr) \;=\; 2\alpha. \label{eq:alpha_cancel}
+  \end{align}
+  Consequently, in any $4$-covering lift $u - \theta_1 v = \delta \cdot (\sum_{j=0}^3 z_j \theta_1^j)^2$ of $\mathcal{D}_2 : W^2 = g_2(u, v)$ (requiring $N_{L_4/\Q}(\delta) \equiv \alpha \pmod{\Q^{\times 2}}$), writing $\delta = ((1 + i) + \sqrt{\omega})\,\eta$ cancels all prime factors of $\alpha$ immediately and reduces the norm condition to $N_{L_4/\Q}(\eta) \equiv 2 \pmod{\Q^{\times 2}}$.
+\end{enumerate}
+\end{theorem}
+
+We now specialize to the twin-prime curve $E_p : y^2 = x(x - 2)(x - p)$ ($p \equiv 1 \pmod 8$, $q = p - 2$ prime) and state our unconditional $16$-Selmer theorem.
+
+\begin{theorem}[Purely algebraic $16$-Selmer descent and exhaustive census on $p \le 50{,}000$]\label{thm:16selmer}
+Let $(q, p) = (p - 2, p)$ be a twin-prime pair with $p \equiv 1 \pmod 8$, $p = x^2 + 32y^2 = a^2 + b^2$, and $\langle [g_1], [g_2] \rangle_{\CT(E'_p)} = +1$. Let $D_2 = \{F_2 = G_2 = 0\} \subset \PP^3_\Q$ ($F_2(x) = x^T S_1 x$, $G_2(x) = x^T S_2 x$) be a $4$-covering of $E'_p$ lifting $[g_2] \in \Sel_2(E'_p/\Q)$, let $\Gamma_1 = \lambda_1 S_1 + S_2$ be a singular cone in the pencil defined over the quartic field $M_2 = \Q[y]/(y^4 - 2d_r y^2 + 2p)$ with smooth point $P_1 \in \Gamma_1(M_2)$ and tangent plane $\ell_1 \in M_2[x_0, x_1, x_2, x_3]$, and let $\sigma \in \Gal(\widetilde{M}_2/L_2)$ be the involution of the $D_4$ Galois closure $\widetilde{M}_2 = M_2(\sqrt{2p})$ fixing $L_2 = K(\sqrt{\beta_2}) \subset \widetilde{M}_2$ ($K = \Q(\sqrt{2p})$) and matching the $2$-torsion point $T'_\theta = (\theta, 0) \in E'_p(K)[2]$. Write $\ell_1\sigma(\ell_1) = A + \sqrt{\beta_2}\,B$ with $A, B \in K[x_0, x_1, x_2, x_3]$ quadratic. Then:
+\begin{enumerate}
+  \item There exist a $\Q$-rational quadratic form $Q \in \Q[x_0, x_1, x_2, x_3]$ and $c_Q \in \Q_{>0}^\times$ satisfying the exact ideal congruence
+  \begin{equation}\label{eq:ABQ}
+    A^2 - \beta_2 B^2 \;\equiv\; c_Q Q^2 \pmod{\langle F_2, G_2 \rangle}.
+  \end{equation}
+  For any nontrivial solution $(r_K, s_K, t_{0, K}) \in K^3$ of $r_K^2 - \beta_2 s_K^2 = c_Q t_{0, K}^2$, the $K$-rational quadratic form
+  \begin{equation}\label{eq:fK}
+    f_K(x) \;:=\; 2\bigl(r_K A(x) + \beta_2 s_K B(x) + c_Q t_{0, K} Q(x)\bigr) \;\in\; K[x_0, x_1, x_2, x_3]
+  \end{equation}
+  defines the Cassels--Tate pushout on $D_2$, and the $16$-Selmer pairing on $E_p$ equals
+  \begin{equation}\label{eq:CT16}
+    \CT_{16}(E_p) \;:=\; \bigl\langle [D_2],\; e'_1 \bigr\rangle_{\CT(E'_p)} \;=\; \prod_{w \text{ of } K} \bigl(f_K(P_v),\; q\,\alpha_1^-\bigr)_{\!K_w} \;\in\; \{+1, -1\},
+  \end{equation}
+  where $\alpha_1^- = (p + 8y) + (1 + 4y)\sqrt{2p}$ and $P_v \in D_2(\Q_v)$ avoids the zeros of $f_K$ (with trivial archimedean contribution since $q\alpha_1^-$ is totally positive). Whenever $\CT_{16}(E_p) = -1$, one has \emph{unconditionally} (without GRH, BSD, or $L$-functions)
+  \[
+    \rho_2(E_p) = \operatorname{rank} E_p(\Q) = 0, \qquad E_p(\Q) \cong (\Z/2\Z)^2, \qquad \Sha(E_p/\Q)[2^\infty] \cong (\Z/8\Z)^2 \;\; (a = 3).
+  \]
+  \item Executing~\eqref{eq:CT16} across all $40$ twin primes $p \equiv 1 \pmod 8$, $p \le 50{,}000$ surviving $8$-Selmer (with every equation $W_0^2 = \cdots$, $r_K^2 - \beta_2 s_K^2 = c_Q t_{0, K}^2$, and~\eqref{eq:ABQ} self-verified by exact equality) yields $40/40$ exact matches against analytic ground truth:
+  \begin{itemize}
+    \item Exactly $\mathbf{24}$ primes satisfy $\CT_{16}(E_p) = -1$, proving unconditionally $\operatorname{rank} E_p(\Q) = 0$ and $\Sha(E_p/\Q)[2^\infty] \cong (\Z/8\Z)^2$ ($a = 3$);
+    \item All $\mathbf{14}$ analytic-rank-$2$ twin primes of~\cite[Table~5.2.2]{Joshi2025} satisfy $\CT_{16}(E_p) = +1$;
+    \item Exactly $\mathbf{2}$ rank-$0$ primes survive with $\CT_{16}(E_p) = +1$: $p = 19753$ and $p = 27409$.
+  \end{itemize}
+  Combined with~\cite{Arzeno2026A8}, purely algebraic $4$-, $8$-, and $16$-Selmer descents prove $\operatorname{rank} E_p(\Q) = 0$ unconditionally on $\mathbf{149/165}$ ($\mathbf{90.30\%}$) of all twin primes $p \equiv 1 \pmod 8$, $p \le 50{,}000$ (together with $174$ curves in $p \equiv 7 \pmod 8$, this proves $\operatorname{rank} = 0$ algebraically on $323/339$ even-parity curves, and determines the $2^\infty$-Selmer corank $\rho_2(E_p)$ without $L$-functions on $\mathbf{702/704 = 99.72\%}$ of all twin primes $7 \le p \le 50{,}000$).
+  \item For \emph{all} $\mathbf{24/24}$ primes with $a = 3$ (beginning at $p = 2113$ over $M_2 = \Q[y]/(y^4 - 130y^2 + 4226)$ through $p = 42409$), independent Stamminger $8$-descent on $D_2$ over $M_2$ (certified unconditionally GRH-free by \texttt{bnfcertify}~$= 1$, with every local image cardinality verified equal to its theoretical size $\sqrt{\#H_v}$ at every $v \in S_{\mathrm{bad}}$, archived in \texttt{a3\_\allowbreak all24\_\allowbreak selfake\_\allowbreak zero.json}) yields $|\Sel_{\mathrm{fake}}^{(2)}(D_2/\Q)| = 0$, giving a second completely independent algebraic proof of $\operatorname{rank} E_p(\Q) = 0$ and $\Sha(E_p/\Q)[2^\infty] \cong (\Z/8\Z)^2$ on every one of the $24$ curves.
+\end{enumerate}
+\end{theorem}
+
+For the two surviving rank-$0$ curves $p = 19753$ and $p = 27409$, we construct explicit Stamminger $8$-coverings of $E'_p$ in $\PP^3_\Q$.
+
+\begin{theorem}[Explicit Stamminger $8$-coverings $C_8^\pm \subset \PP^3_\Q$ and order-$16$ elements of $\Sha$]\label{thm:C8}
+For each of $p = 19753$ ($q = 19751$) and $p = 27409$ ($q = 27407$), Stamminger's fake $8$-Selmer set on $D_2$ (computed with certified complete local images $\#\operatorname{im}_v = \sqrt{\#H_v}$ at every $v \in S_{\mathrm{bad}}$, in agreement with~\cite[Corollary~6.2.7]{Stamminger2005}) has exact cardinality $|\Sel_{\mathrm{fake}}^{(2)}(D_2/\Q)| = 4$ (certified GRH-free via \texttt{bnfcertify}~$= 1$ on $M_2$). For each representative $\xi \in \Sel_{\mathrm{fake}}^{(2)}(D_2/\Q) \subset M_2^\times$, write $N_{M_2/\Q}(\xi) = c_Q a_\xi^2$ ($a_\xi \in \Q_{>0}^\times$) and define the quadratic map $r : \PP^3_\Q \to \PP^3_\Q$ uniquely by $\ell_1(r(y)) = \xi \cdot Y^2$ in $M_2[y_0, y_1, y_2, y_3]$ ($Y = \sum_{k=0}^3 y_k s^k$), and the degree-$4$ forms
+\begin{equation}\label{eq:C8_eqs}
+  \mathcal{G}_1(y) := F_2(r(y)), \qquad \mathcal{G}_2(y) := G_2(r(y)), \qquad \mathcal{G}_3^\pm(y) := a_\xi N_{M_2/\Q}(Y) \mp Q(r(y)).
+\end{equation}
+Then:
+\begin{enumerate}
+  \item For both $p = 19753$ ($S_{\mathrm{bad}} = \{2, 5, 173, 19751, 19753, \infty\}$) and $p = 27409$ ($S_{\mathrm{bad}} = \{2, 701, 27407, 27409, \infty\}$), all $8$ fixed curves $C_8^\pm = \{\mathcal{G}_1 = \mathcal{G}_2 = \mathcal{G}_3^\pm = 0\} \subset \PP^3_\Q$ (for all four classes $\xi_1, \dots, \xi_4$ and both signs $\pm$, with complete defining equations fixed deterministically in \texttt{C8\_\allowbreak certified\_\allowbreak all16\_\allowbreak a4.json}) are \emph{everywhere locally soluble}---giving $16$ everywhere-locally-soluble $8$-coverings in total, with both $C_8^+$ and $C_8^-$ certified $2$-adically by Hensel lifting (matching~\cite[Corollary~6.2.8]{Stamminger2005}) and real-soluble at $v = \infty$.
+  \item Numerical evaluation gives $L(E_{19753}, 1) = 5.722480214218\ldots > 0$ ($\#\Sha_{\mathrm{an}}(E_{19753}) = 256.00000000 = 16^2$, $\#\Sha_{\mathrm{an}}(E'_{19753}) = 64.00000000 = 8^2$) and $L(E_{27409}, 1) = 4.857929023761\ldots > 0$ ($\#\Sha_{\mathrm{an}}(E_{27409}) = 256.00000000 = 16^2$, $\#\Sha_{\mathrm{an}}(E'_{27409}) = 64.00000000 = 8^2$). By Gross--Zagier--Kolyvagin~\cite{GrossZagier1986,Kolyvagin1989} combined with $\CT_{16}(E_p) = +1$ (Theorem~\ref{thm:16selmer}) and Lemma~\ref{lem:isog_shift}, we obtain \emph{unconditionally} for both $p \in \{19753, 27409\}$:
+  \begin{align*}
+    \operatorname{rank} E_p(\Q) &= 0, & \#\Sha(E_p/\Q) &< \infty, \\
+    \Sha(E'_p/\Q)[2^\infty] &\supseteq (\Z/8\Z)^2, & \Sha(E_p/\Q)[2^\infty] &\supseteq (\Z/16\Z)^2,
+  \end{align*}
+  and each of the $16$ everywhere-locally-soluble curves $C_8^\pm$ in~(1) satisfies $C_8^\pm(\Q) = \emptyset$, providing explicit Hasse-principle counterexamples in $\PP^3_\Q$ representing elements of order~$8$ in $\Sha(E'_p/\Q)$ (which in turn forces the existence of elements of order~$16$ in $\Sha(E_p/\Q)$ via Lemma~\ref{lem:isog_shift}, without exhibiting explicit equations for $16$-coverings of $E_p$).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Rank and $2^\infty$-Selmer resolution on $p \equiv 1 \pmod 8$, $p \le 50{,}000$]\label{cor:100pct}
+Combining Theorem~\ref{thm:16selmer}, Theorem~\ref{thm:C8},~\cite{Arzeno2026A8}, and explicit rational points on the analytic-rank-$2$ curves of~\cite[Table~5.2.2]{Joshi2025}:
+\begin{enumerate}
+  \item Unconditionally (without BSD), the exact Mordell--Weil rank is determined for all $\mathbf{165/165}$ ($\mathbf{100\%}$) twin-prime curves $E_p$ with $p \equiv 1 \pmod 8$, $p \le 50{,}000$: $151$ of rank~$0$, and all $14$ of rank~$2$ with two independent rational generators certified via $\det(\hat{h}(P_i, P_j)) > 0$ in \texttt{verify\_\allowbreak artigo9\_\allowbreak 16selmer.py}---resolving all five curves ($p \in \{21601, 31849, 34129, 44281, 47713\}$) for which generators were not computed in~\cite{Joshi2025}. In particular, on $p = 31849$, $34129$, and $47713$, explicit CFS-minimized and LLL-reduced $4$-coverings of $E'_p$ (above $e'_1$ for $31849, 34129$ and above $[g_2]$ for $47713$) produce independent second generators $P'_2 \in E'_p(\Q)$ of canonical height $\hat{h}_{E'}(P'_2) = 81.29, 70.16, 70.93$ ($39/34$-, $34/30$-, and $32/28$-digit $x$-coordinates on $E'_p$; $\hat{h}_E(\hat\phi(P'_2)) = 162.58, 140.33, 141.86$ on $E_p$), whose height determinants match the analytic BSD regulators to ratio $1.000000$ (archived in \texttt{rank2\_\allowbreak new\_\allowbreak generators\_\allowbreak 31849\_\allowbreak 34129\_\allowbreak 47713.json}).
+  \item Across all $\mathbf{704/704}$ ($\mathbf{100\%}$) twin primes $7 \le p \le 50{,}000$, both the $2^\infty$-Selmer corank $\rho_2(E_p)$ and the \emph{exact Mordell--Weil rank} $\operatorname{rank} E_p(\Q)$ are determined unconditionally (without BSD or GRH): $325$ curves of rank~$0$ ($174$ in $p \equiv 7 \pmod 8$, $151$ in $p \equiv 1 \pmod 8$), $365$ curves of rank~$1$ in $p \equiv 3, 5 \pmod 8$ ($71$ certified by explicit rational points of infinite order together with $\rho_2 = 1$, and $294$ certified by Gross--Zagier--Kolyvagin~\cite{GrossZagier1986,Kolyvagin1989} from root number $w(E_p) = -1$ and $L'(E_p, 1) \ge 2.19938\ldots > 0$, archived in \texttt{rank1\_\allowbreak odd\_\allowbreak 365\_\allowbreak generators.json}), and $14$ curves of rank~$2$ in $p \equiv 1 \pmod 8$.
+\end{enumerate}
+\end{corollary}
+
+Next we record the explicit $2$-group Galois cohomology structure on $E_p[4]$ and the exact pullback and bilinear reductions governing $32$-Selmer.
+
+\begin{proposition}[Universal $E_p[4]$ action, local Kummer extensions, and $32$-Selmer]\label{prop:32selmer}
+Let $(q, p) = (p - 2, p)$ be a twin-prime pair with $p \equiv 1 \pmod 8$.
+\begin{enumerate}
+  \item \emph{Universal $E_p[4]$ representation:} The $4$-division field is $\Q(E_p[4]) = \Q(i, \sqrt{2}, \sqrt{p}, \sqrt{q})$ of degree~$16$ with Galois group $(\Z/2\Z)^4 = \langle \sigma_i, \sigma_2, \sigma_p, \sigma_q \rangle$. In the explicit basis
+  \[
+    P_1 = \bigl(-\sqrt{2p},\; i\sqrt{p}(\sqrt{2p} + 2)\bigr), \qquad
+    P_2 = \bigl(2 + i\sqrt{2q},\; \sqrt{q}(\sqrt{2q} - 2i)\bigr)
+  \]
+  of $E_p[4] \cong (\Z/4\Z)^2$ (with $2P_1 = (0, 0)$ and $2P_2 = (2, 0)$), the action is given universally (independent of $p$) over $\Z/4\Z$ (with columns recording the images of $P_1, P_2$) by
+  \begin{equation}\label{eq:Ep4_mats}
+    \rho_4(\sigma_i) = \begin{pmatrix}3 & 2\\ 0 & 1\end{pmatrix},\quad
+    \rho_4(\sigma_2) = \begin{pmatrix}3 & 2\\ 2 & 3\end{pmatrix},\quad
+    \rho_4(\sigma_p) = \begin{pmatrix}1 & 0\\ 2 & 1\end{pmatrix},\quad
+    \rho_4(\sigma_q) = \begin{pmatrix}1 & 2\\ 0 & 1\end{pmatrix}.
+  \end{equation}
+  For every $m \ge 1$ and every place $w \in S = \{2, p, q, \infty\}$, encoding $d_w$ generators $c_1, \dots, c_{d_w}$ of $U_w = E_p(\Q_w)/2^m E_p(\Q_w) \subseteq H^1(\Q_w, E_p[2^m])$ in the extension $0 \to E_p[2^m] \to E_w \to (\Z/2^m\Z)^{d_w} \to 0$ with $g \cdot (a, (t_i)) = (ga + \sum_i t_i c_i(g), (t_i))$ satisfies $U_w = \ker\bigl(H^1(\Q_w, E_p[2^m]) \to H^1(\Q_w, E_w)\bigr)$ (on $E'_p$, $d_\infty = d_p = 1$ and $d_q = d_2 = 2$).
+  \item \emph{Exact pullback on $C_8^\pm$ and bilinear $32$-Selmer reduction:} Under the hypotheses of Theorem~\ref{thm:C8}, write $\xi \sigma(\xi) = \xi_A + \sqrt{\beta_2}\,\xi_B \in L_2$, $Y\sigma(Y) = Y_A(y) + \sqrt{\beta_2}\,Y_B(y) \in L_2[y_0, y_1, y_2, y_3]$, $\gamma_0 + \sqrt{\beta_2}\,\gamma_1 := (r_K + \sqrt{\beta_2}\,s_K)(\xi_A + \sqrt{\beta_2}\,\xi_B)$, and $S := c_Q t_{0, K} a_\xi \in K^\times$. Then $\gamma_0^2 - \beta_2 \gamma_1^2 = S^2$, and the pullback of $f_K$ along $\phi_8 : C_8^\pm \to D_2$ satisfies the exact polynomial identity on $C_8^\pm$:
+  \begin{equation}\label{eq:pullback_C8}
+    (\gamma_0 \pm S)\, f_K\bigl(r(y)\bigr) \;=\; 2\,\bigl(h_K^\pm(y)\bigr)^2,
+    \qquad
+    h_K^\pm(y) \;:=\; (\gamma_0 \pm S)\, Y_A(y) + \beta_2 \gamma_1\, Y_B(y).
+  \end{equation}
+  Moreover, if $D_1, D_2 \in \Sel_4(E'_p/\Q)$ lift $e'_1, e'_2$ and $C_8 \in \Sel_8(E'_p/\Q)$ lifts $D_2$, then by bilinearity of the Cassels--Tate pairing,
+  \begin{equation}\label{eq:ct32_bilin}
+    \bigl\langle [C_8],\; e'_1 \bigr\rangle_{\CT(E'_p)} \;=\; \bigl\langle [D_2],\; [D_1] \bigr\rangle_{\CT(E'_p)} \;\in\; \{+1, -1\}.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+Finally, we verify the transfer of Theorem~\ref{thm:L4} to the thickened Frey family $E^{(p, q_0)}$ of~\cite{Arzeno2026A7} for $q_0 > 1$.
+
+\begin{theorem}[Thickened Frey family transfer and first $q_0 > 1$ order-$8$ $\Sha$ target]\label{thm:thick}
+Across the Law~$1$ cells ($p \equiv 7 \pmod 8$, $q_0 \equiv 1, 5 \pmod 8$, $(p/q_0) = -1$, Law~$1 = +1$) of $E^{(p, q_0)} : y^2 = x(x - p)(x + 2q_0)$ ($r = p + 2q_0$):
+\begin{enumerate}
+  \item The universal quartic $g_2^{(q_0)}(u, v)$ in~\eqref{eq:g2_q0}, the discriminant $\Delta_t = -16p^2$, the norm identity~\eqref{eq:norm_d4}, local solubility at $\{p, q_0, r\}$, and the closed-form unramified-at-$p$ quartic field $L_4^{(q_0)} = \Q(i, \sqrt{(1+i)\overline{\pi_{q_0}}\pi_r})$ hold on all $24/24$ test triples across $q_0 \in \{5, 13, 17, 29, 37, 41\}$.
+  \item Scanning $(q_0, p_{\max}) \in \{(5, 14000), (13, 8500), (17, 7000)\}$ numerically via \texttt{lfun} identifies $28$ curves of analytic rank~$\ge 2$, $19$ curves with analytic $\Sha$-exponent $a_{\mathrm{an}} = 2$ ($\#\Sha_{\mathrm{an}} = 16$; $8$ at $q_0 = 5$, $7$ at $q_0 = 13$, $4$ at $q_0 = 17$, beginning at $(967, 5, 977)$ and $(167, 13, 193)$), and the explicit analytic $a_{\mathrm{an}} = 3$ ($16$-Selmer target) thickened Frey curve
+  \begin{align*}
+    (p, q_0, r) &= (7927, 5, 7937), & N &= 10{,}066{,}655{,}840, \\
+    L(E, 1) &= 4.5151119399\ldots > 0, & \#\Sha_{\mathrm{an}} &= 64,
+  \end{align*}
+  whose quartic field collapses to $L_4^{(5)} = \Q(i, \sqrt{271 - 77i})$ (unramified at $p = 7927$). (Here $a_{\mathrm{an}}$ denotes the analytic $\Sha$-order predicted by BSD; algebraic $8$- and $16$-Selmer descents on these $q_0 > 1$ targets are left to future work.)
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Independence from open conjectures and dependency structure]\label{rem:uncond}
+Every proved theorem in this paper is \emph{100\% free of GRH, BSD, and any other open conjecture} (while the numerical scan in Theorem~\ref{thm:thick}(2) reports analytic values $\#\Sha_{\mathrm{an}}$ explicitly marked as analytic targets). Our proofs build on classical peer-reviewed results (Cassels~\cite{Cassels1965,Cassels1998}, Gross--Zagier~\cite{GrossZagier1986}, Kolyvagin~\cite{Kolyvagin1989}, Qiu--Zhang~\cite{QiuZhang2001}, Cremona--Fisher--O'Neil--Simon--Stoll~\cite{CFOSS2015}, Fisher~\cite{Fisher2017,Fisher2022}), together with Stamminger's Ph.D.\ thesis~\cite{Stamminger2005} (for explicit $8$-descent) and the $4$- and $8$-Selmer classification of our companion preprints~\cite{Arzeno2026A7,Arzeno2026A8} (where the unconditional $2$-descent input cited from~\cite{Chen2026} in~\cite[Lemma~3.1]{Arzeno2026A8} is independent of the conditional parts of~\cite{Chen2026} and also follows from~\cite{QiuZhang2001}, while~\cite{Joshi2025} provides background on the $p \le 50{,}000$ census). Although PARI/GP's \texttt{bnfinit} is used internally as a search heuristic to locate conic solutions on $\Gamma_1$ and $r_K^2 - \beta_2 s_K^2 = c_Q t_{0, K}^2$, every solution is \emph{self-verified by exact algebraic equality}; consequently, all $24$ rank-$0$ certificates $\CT_{16}(E_p) = -1$ in Theorem~\ref{thm:16selmer} and all $16$ everywhere-locally-soluble $C_8^\pm$ coverings in Theorem~\ref{thm:C8} are completely free of GRH and BSD. Likewise, while the local Kummer-extension encoding in Proposition~\ref{prop:32selmer}(1) is inspired by the Galois-cohomology comparison in~\cite{OpenAI2026SBSD}, our proof of Proposition~\ref{prop:32selmer} is self-contained finite-group cohomology and does not depend on~\cite{OpenAI2026SBSD}.
+\end{remark}
+
+%==============================================================================
+\section{Proof of Theorem~\ref{thm:L4} (Closed-form \texorpdfstring{$\Q(i)$}{Q(i)}-splitting of \texorpdfstring{$g_2^{(q_0)}$}{g2})}\label{sec:L4}
+%==============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:L4}]
+\emph{1. Invariants.} Write $S_0 := r + 2q_0$. Since $A + B i = \pi_{q_0}\pi_r$ has $A^2 + B^2 = q_0 r$, we have $A_1^2 + B_1^2 = (A - B)^2 + (A + B)^2 = 2q_0 r$. Expanding~\eqref{eq:g2_q0} as $g_2^{(q_0)}(u, v) = a_4 u^4 + a_3 u^3 v + a_2 u^2 v^2 + a_1 u v^3 + a_0 v^4$ gives
+\[
+  a_4 = a_0 = S_0 + 2B_1, \qquad a_3 = -a_1 = 8A_1, \qquad a_2 = 2S_0 - 12B_1.
+\]
+Direct substitution into $I = 12a_4 a_0 - 3a_3 a_1 + a_2^2$ and $J = 72a_4 a_2 a_0 - 27a_4 a_1^2 - 27a_3^2 a_0 + 9a_3 a_2 a_1 - 2a_2^3$ yields
+\begin{align*}
+  I &\;=\; 12(S_0 + 2B_1)^2 + 192 A_1^2 + (2S_0 - 12B_1)^2 \;=\; 16 S_0^2 + 192(A_1^2 + B_1^2) \\
+    &\;=\; 16\bigl(S_0^2 + 24q_0 r\bigr) \;=\; 16\bigl(4S_0^2 - 3(S_0^2 - 8q_0 r)\bigr) \;=\; 16\bigl(4S_0^2 - 3p^2\bigr),
+\end{align*}
+since $S_0^2 - 8q_0 r = (r + 2q_0)^2 - 8q_0 r = (r - 2q_0)^2 = p^2$. Similarly, $J = 128 S_0(9p^2 - 8S_0^2)$, matching the Weierstrass invariants $(c_4, 2c_6)$ of $E'^{(p, q_0)} : Y^2 = X(X^2 + 2S_0 X + p^2)$.
+
+\emph{2. Symmetry, discriminant, and norm.} Under $(u, v) \mapsto (-v, u)$, each of $(u^2 - v^2)^2$, $uv(u^2 - v^2)$, and $u^2 v^2$ is invariant. Dividing $g_2^{(q_0)}(u, 1)$ by $u^2$ and setting $t := u - u^{-1}$ yields
+\[
+  \frac{g_2^{(q_0)}(u, 1)}{u^2} \;=\; \alpha_{q_0} t^2 + 8 A_1 t + 4\beta_{q_0},
+\]
+whose discriminant is
+\begin{align*}
+  \Delta_t &\;=\; 64A_1^2 - 16\alpha_{q_0}\beta_{q_0} \;=\; 64A_1^2 - 16(S_0^2 - 4B_1^2) \\
+           &\;=\; 64(A_1^2 + B_1^2) - 16S_0^2 \;=\; 128q_0 r - 16(r + 2q_0)^2 \;=\; -16p^2.
+\end{align*}
+Thus $t = (-4A_1 \pm 2ip)/\alpha_{q_0} \in \Q(i)$, and the roots $u = (t \pm \sqrt{t^2 + 4})/2$ generate $L_4^{(q_0)} = \Q(i, \sqrt{d_4^{(q_0)}})$, where
+\[
+  d_4^{(q_0)} \;:=\; \frac{\alpha_{q_0}^2(t^2 + 4)}{4} \;=\; (4A_1^2 - p^2 + \alpha_{q_0}^2) - 4A_1 p\, i \;\in\; \Z[i].
+\]
+To prove~\eqref{eq:norm_d4} and~\eqref{eq:L4_field} simultaneously, set
+\[
+  \psi_{q_0} \;:=\; i\,\overline{\pi_r} - (1 + i)\,\pi_{q_0} \;=\; (b_r - a_0 + b_0) + (a_r - a_0 - b_0)i \;\in\; \Z[i].
+\]
+Note that $(i\overline{\pi_r})\overline{(1 + i)\pi_{q_0}} = (1 + i)\overline{\pi_{q_0}\pi_r} = (1 + i)(A - Bi) = (A + B) + (A - B)i$, so $|\psi_{q_0}|^2 = |\pi_r|^2 + |(1 + i)\pi_{q_0}|^2 - 2(A + B) = r + 2q_0 + 2B_1 = \alpha_{q_0}$. Writing $t = (-4A_1 + 2ip)/\alpha_{q_0}$, we factor $d_4^{(q_0)} = \frac{1}{4}\bigl(\alpha_{q_0}(t - 2i)\bigr)\bigl(\alpha_{q_0}(t + 2i)\bigr) = \bigl(-2A_1 + i(p - \alpha_{q_0})\bigr)\bigl(-2A_1 + i(p + \alpha_{q_0})\bigr)$. Direct expansion in $\Z[a_0, b_0, a_r, b_r, i]$ (using $p - \alpha_{q_0} = -4q_0 - 2B_1 = 2(A + B) - 4q_0$ and $p + \alpha_{q_0} = 2r + 2B_1 = 2r - 2(A + B)$) gives the two exact identities
+\begin{align*}
+  2(1 + i)\overline{\pi_{q_0}}\,\psi_{q_0}
+    &\;=\; 2(i - 1)(A - Bi) - 4iq_0 \;=\; -2A_1 + i\bigl(p - \alpha_{q_0}\bigr), \\
+  2\pi_r\,\psi_{q_0}
+    &\;=\; 2ir - 2(1 + i)(A + Bi) \;=\; -2A_1 + i\bigl(p + \alpha_{q_0}\bigr).
+\end{align*}
+Multiplying these two identities yields the universal factorization
+\begin{equation}\label{eq:d4_univ}
+  d_4^{(q_0)} \;=\; 4\,(1 + i)\,\overline{\pi_{q_0}}\,\pi_r\,\psi_{q_0}^2
+\end{equation}
+identically in $\Z[a_0, b_0, a_r, b_r, i]$! Taking $N_{\Q(i)/\Q}$ immediately gives $N_{\Q(i)/\Q}(d_4^{(q_0)}) = 16 \cdot 2 \cdot q_0 \cdot r \cdot |\psi_{q_0}|^4 = 32\,q_0 r\,\alpha_{q_0}^2$, proving~\eqref{eq:norm_d4}, and stripping the square $4\psi_{q_0}^2$ establishes~\eqref{eq:L4_field}. Since $N_{\Q(i)/\Q}((1 + i)\overline{\pi_{q_0}}\pi_r) = 2q_0 r$, the Galois closure of $L_4^{(q_0)}$ over~$\Q$ is $L_4^{(q_0)}(\sqrt{2q_0 r})$ of group $D_4$, unramified outside $\{2, q_0, r\}$.
+
+\emph{3. Exact polynomial identities for $q_0 = 1$ and ramification.} Setting $q_0 = 1$ ($\pi_1 = 1$, $a_0 = 1$, $b_0 = 0$, $a_r = a > 0$, $b_r = b > 0$) gives $\psi_1 = (b - 1) + (a - 1)i$, so~\eqref{eq:d4_univ} specializes immediately to~\eqref{eq:d4_twin}. Note that $0 < 2(a + b - 1) < 2\sqrt{2r} < r$ for every $r \ge 17$, whence $r \nmid \alpha = r + 2 - 2(a + b)$ and $\gcd(r, \alpha) = 1$; thus for $q_0 = 1$ ($a, b > 0$), $L_4$ is unramified at every odd prime dividing $\alpha$. (For $q_0 > 1$, $q_0$ itself may divide $\alpha_{q_0}$, as in $(p, q_0, r) = (607, 5, 617)$ with $\pi_5 = 1 + 2i$, $\pi_{617} = 19 + 16i$, $\alpha_5 = 545 = 5 \cdot 109$, where $L_4^{(5)}$ ramifies at $5 = q_0$.) Finally, with $\omega = (1 + i)(a + bi) = (a - b) + (a + b)i$,
+\[
+  N_{L_4/\Q(i)}\!\bigl((1 + i) + \sqrt{\omega}\bigr) \;=\; (1 + i)^2 - \omega \;=\; 2i - (a - b) - (a + b)i \;=\; (1 - i)\bigl((b - 1) - (a - 1)i\bigr),
+\]
+and taking $N_{\Q(i)/\Q}$ gives $N_{L_4/\Q}((1 + i) + \sqrt{\omega}) = 2\alpha$, proving~\eqref{eq:alpha_cancel}.
+\end{proof}
+
+%==============================================================================
+\section{Proof of Theorem~\ref{thm:16selmer} (Unconditional \texorpdfstring{$16$}{16}-Selmer descent on \texorpdfstring{$E_p$}{Ep})}\label{sec:16selmer}
+%==============================================================================
+
+We first establish the exact $2$-isogeny $\Sha$-shift between $E_p$ and $E'_p$ for arbitrary $a \ge 2$ (extending the $a = 2$ case of~\cite[Lemma~3.1]{Arzeno2026A8}).
+
+\begin{lemma}[Exact $2$-isogeny $\Sha$-shift for all $a \ge 2$]\label{lem:isog_shift}
+Let $(q, p) = (p - 2, p)$ be a twin-prime pair with $p \equiv 1 \pmod 8$, $p = x^2 + 32y^2$, and $\langle [g_1], [g_2] \rangle_{\CT(E'_p)} = +1$. Suppose $\operatorname{rank} E_p(\Q) = 0$ and $\#\Sha(E_p/\Q)[2^\infty] < \infty$. Then for every integer $a \ge 2$,
+\[
+  \Sha(E_p/\Q)[2^\infty] \;\cong\; (\Z/2^a\Z)^2
+  \qquad\Longleftrightarrow\qquad
+  \Sha(E'_p/\Q)[2^\infty] \;\cong\; (\Z/2^{a-1}\Z)^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $p \equiv 1 \pmod 8$, $2p \notin \Q^{\times 2}$ so $E'_p(\Q)[2] = \langle(0,0)\rangle \cong \Z/2\Z$; moreover, the $2$-division formula shows $E_p(\Q)[4] = E_p[2]$ (as $2p, -2q \notin \Q^{\times 2}$) and $E'_p(\Q)[4] = E'_p(\Q)[2]$ (as $q^2$ is a square while $4(p+2) \pm 4q \in \{8p, 16\}$ gives $8p \notin \Q^{\times 2}$ and $(0,0)$ is not divisible by $2$ in $E'_p(\Q)$). By Mazur's theorem (or reduction modulo $q = p - 2 \equiv 7 \pmod 8$ and $p$), neither curve has odd torsion, so $\#E_p(\Q)_{\mathrm{tors}} = 4$ and $\#E'_p(\Q)_{\mathrm{tors}} = 2$. Under the hypotheses,~\cite[Lemma~3.1]{Arzeno2026A8} gives $\dim_{\F_2}\Sel_2(E_p/\Q) = 4$ and $\dim_{\F_2}\Sel_2(E'_p/\Q) = 3$, hence $\dim_{\F_2}\Sha(E_p/\Q)[2] = \dim_{\F_2}\Sha(E'_p/\Q)[2] = 2$. Because the Cassels--Tate pairing on the finite $2$-primary group $\Sha[2^\infty]$ is alternating and non-degenerate, $\Sha(E_p/\Q)[2^\infty] \cong (\Z/2^b\Z)^2$ and $\Sha(E'_p/\Q)[2^\infty] \cong (\Z/2^{b'}\Z)^2$ for integers $b, b' \ge 1$.
+
+Both Weierstrass equations~\eqref{eq:Ep} and~\eqref{eq:Ep_prime} are globally minimal: at $v = 2$, $E_p$ has $2$-adic valuations $(v_2(c_4), v_2(c_6), v_2(\Delta)) = (4, \ge 7, 6)$ (Kodaira type~$\mathrm{III}$, $c_2 = 2$) and split multiplicative reduction of type~$I_2$ at both $p$ and $q$ ($c_p = c_q = 2$, since $(2/p) = (2/q) = +1$ for $p \equiv 1$, $q \equiv 7 \pmod 8$), while $E'_p$ has $2$-adic valuations $(4, \ge 7, 8)$ (Kodaira type~$\mathrm{III}$, $c_2 = 2$, as $v_2(2(p+2)) = 1$ and $q^2 \equiv 1 \pmod 8$) and multiplicative reduction of types $I_1$ at $p$ ($c_p = 1$) and split $I_4$ at $q$ ($c_q = 4$, since $2(p+2) \equiv 8 \pmod q$ and $(2/q) = +1$). Thus $c(E_p) = 2 \cdot 2 \cdot 2 = 8$ and $c(E'_p) = 2 \cdot 1 \cdot 4 = 8$. Both minimal discriminants $\Delta(E_p) = 64p^2 q^2 > 0$ and $\Delta(E'_p) = 256p^2 q^4 > 0$ are positive (two real components); since $(0, 0) \in \ker\phi$ lies on the bounded non-identity oval $[0, 2]$ of $E_p(\R)$ ($0 < 2 < p$), $\phi$ maps $E_p(\R)^0$ isomorphically onto $E'_p(\R)^0$ with $\phi^*\omega_{E'_p} = \omega_{E_p}$ on the minimal models, giving $\Omega(E'_p) = \Omega(E_p)$. By Cassels' isogeny theorem~\cite[Theorem~1.1]{Cassels1965},
+\[
+  \frac{\#\Sha(E_p/\Q)}{\#\Sha(E'_p/\Q)} \;=\; \frac{\Omega(E'_p)\, c(E'_p)\, (\#E_p(\Q)_{\mathrm{tors}})^2}{\Omega(E_p)\, c(E_p)\, (\#E'_p(\Q)_{\mathrm{tors}})^2} \;=\; \frac{1 \cdot 8 \cdot 4^2}{1 \cdot 8 \cdot 2^2} \;=\; 4.
+\]
+Comparing $2^{2b}/2^{2b'} = 4$ yields $b = b' + 1$, proving the equivalence.
+\end{proof}
+
+Next we establish the exact étale-algebra formula for $\langle [D_2], e'_1 \rangle_{\CT(E'_p/\Q)}$.
+
+\begin{lemma}[Étale-algebra $\Q \times K$ formula for $\CT_{16}(E_p)$]\label{lem:ct16_etale}
+Let $D_2 \in \Sel_4(E'_p/\Q)$ be a $4$-covering of $E'_p$ with $K$-rational quadratic form $f_K \in K[x_0, x_1, x_2, x_3]$ ($K = \Q(\sqrt{2p})$) satisfying $\operatorname{div}_{D_2}(f_K) = 2\mathfrak{b}_4$ for a divisor $\mathfrak{b}_4$ representing $T'_\theta \in E'_p(K)[2]$ on $D_2$. Let $e'_1 = (q, \alpha_1^-) \in \Sel_2(E'_p/\Q) \subset (\Q^\times/\Q^{\times 2}) \times (K^\times/K^{\times 2})$ be the class of~\cite[Proposition~3.2]{Arzeno2026A8}. Then
+\[
+  \bigl\langle [D_2],\; e'_1 \bigr\rangle_{\CT(E'_p/\Q)}
+  \;=\; \prod_{v \text{ of } \Q} \prod_{w \mid v} \bigl(f_K(P_v),\; q\,\alpha_1^-\bigr)_{\!K_w},
+\]
+where for each place $v$ of~$\Q$, $P_v \in D_2(\Q_v)$ is any $\Q_v$-rational point avoiding the support of $f_K$.
+\end{lemma}
+
+\begin{proof}
+Identify the étale algebra of $E'_p[2] \setminus \{O\}$ with $L := \Q \times K$ (corresponding to $X = 0$ and $X^2 + 2(p+2)X + q^2 = 0$), so $E'_p[2] \cong \ker(\operatorname{Res}_{L/\Q}\mu_2 \xrightarrow{N} \mu_2)$ and $H^1(\Q_v, E'_p[2]) \cong \ker\bigl(N : (\Q_v^\times/\Q_v^{\times 2}) \times (K_v^\times/K_v^{\times 2}) \to \Q_v^\times/\Q_v^{\times 2}\bigr)$. Under this isomorphism, the Weil pairing $e_2 : E'_p[2] \times E'_p[2] \to \mu_2$ is the restriction of the trace form on $\operatorname{Res}_{L/\Q}\mu_2$; hence for any $\gamma = (\gamma_0, \gamma_K)$ and $\beta = (\beta_0, \beta_K)$ in $H^1(\Q_v, E'_p[2])$ (so $\gamma_0 \equiv N_{K_v/\Q_v}(\gamma_K) \pmod{\Q_v^{\times 2}}$), the local cup-product invariant in $\operatorname{Br}(\Q_v)[2] = \{\pm 1\}$ is
+\[
+  \operatorname{inv}_v\!\bigl(\gamma \smile_{e_2} \beta\bigr)
+  \;=\; (\gamma_0, \beta_0)_{\Q_v} \cdot \prod_{w \mid v} (\gamma_K, \beta_K)_{K_w}.
+\]
+Specializing to $\beta = e'_1|_{G_{\Q_v}} = (q, \alpha_1^-)$ and using the local projection formula $(N_{K_v/\Q_v}(\gamma_K), q)_{\Q_v} = \prod_{w \mid v}(\gamma_K, q)_{K_w}$ immediately collapses this to
+\begin{equation}\label{eq:local_etale_q}
+  \operatorname{inv}_v\!\bigl(\gamma \smile_{e_2} e'_1|_{G_{\Q_v}}\bigr)
+  \;=\; \prod_{w \mid v} \bigl(\gamma_K,\; q\,\alpha_1^-\bigr)_{\!K_w}.
+\end{equation}
+
+Now recall the cocycle and Brauer--Manin description of the Cassels--Tate pairing on $\Sel_4(E'_p/\Q) \times \Sel_2(E'_p/\Q)$~\cite{Cassels1998,Fisher2017}: representing $[D_2] \in \Sel_4(E'_p/\Q)$ by $\hat\xi \in Z^1(G_\Q, E'_p[4])$ and lifting to a global $1$-cochain $\tilde\xi \in C^1(G_\Q, E'_p[8])$ with $[2]\tilde\xi = \hat\xi$ yields $\delta\tilde\xi \in Z^2(G_\Q, E'_p[2])$, whose cup product $\delta\tilde\xi \smile_{e_2} e'_1 \in Z^2(G_\Q, \mu_2)$ is a coboundary $\delta\varepsilon$ ($\varepsilon \in C^1(G_\Q, \mu_2)$) since $e'_1$ is locally trivialized at every place. At each place $v$ of~$\Q$, a $\Q_v$-rational point $P_v \in D_2(\Q_v)$ provides a local $1$-cocycle $\tilde\eta_v \in Z^1(G_{\Q_v}, E'_p[8])$ lifting $\hat\xi|_{G_{\Q_v}}$, so $\alpha_v := (\tilde\xi|_{G_{\Q_v}} - \tilde\eta_v) \smile_{e_2} e'_1|_{G_{\Q_v}} - \varepsilon|_{G_{\Q_v}} \in Z^2(G_{\Q_v}, \mu_2)$ satisfies $\langle [D_2], e'_1 \rangle_{\CT(E'_p/\Q)} = \prod_v \operatorname{inv}_v([\alpha_v])$. In the equivalent Brauer--Manin formulation, this local invariant is $\operatorname{inv}_v(\mathcal{A}(P_v))$ for an Azumaya algebra $\mathcal{A} \in \operatorname{Br}(D_2)[2]$ over~$\Q$ attached to $e'_1$, whose dependence on $P_v \in D_2(\Q_v)$ factors through the local $2$-descent class $\gamma_v(P_v) = (\gamma_{v,0}, \gamma_{v,K}) \in H^1(\Q_v, E'_p[2])$ via~\eqref{eq:local_etale_q}: changing $P_v$ to $P'_v \in D_2(\Q_v)$ multiplies $\operatorname{inv}_v(\mathcal{A}(P_v))$ by $\operatorname{inv}_v((\gamma_v(P_v) - \gamma_v(P'_v)) \smile_{e_2} e'_1|_{G_{\Q_v}}) = \prod_{w \mid v}(\gamma_{v,K}(P_v)/\gamma_{v,K}(P'_v),\, q\alpha_1^-)_{K_w}$. Over~$K$, the $2$-torsion point $T'_\theta \in E'_p(K)[2]$ is rational, and by Fisher~\cite[\S3]{Fisher2017} the quadric $f_K \in K(D_2)^\times$ with $\operatorname{div}_{D_2}(f_K) = 2\mathfrak{b}_4$ gives the explicit $K$-component of the descent map $D_2(\Q_v) \subset D_2(K_w) \to K_w^\times/K_w^{\times 2}$ up to a single global scalar $c \in K^\times$ (independent of $v$ and $w$, since any two functions on $D_2$ with divisor $2\mathfrak{b}_4$ differ by a constant in $K^\times$). Hence $\operatorname{inv}_v(\mathcal{A}(P_v)) = \prod_{w \mid v}(c\, f_K(P_v),\, q\alpha_1^-)_{K_w}$ at every place $v$ of~$\Q$ (up to a global Brauer class in $\operatorname{Br}(\Q)[2]$ whose invariants multiply to~$1$); taking the product over all places $v$ of~$\Q$ cancels $c$ by Hilbert reciprocity $\prod_w (c, q\alpha_1^-)_{K_w} = 1$ in $K$, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:16selmer}]
+\emph{1. Reduction from $E_p$ to $E'_p$ and construction of $D_2$.}
+When $p = x^2 + 32y^2$ and $\langle [g_1], [g_2] \rangle_{\CT(E'_p)} = +1$, the $4$-Selmer group of $E'_p$ satisfies $2\Sel_4(E'_p/\Q)/E'_p(\Q)[2] = \langle e'_1, [g_2] \rangle \cong (\Z/2\Z)^2$. Suppose $\CT_{16}(E_p) := \langle [D_2], e'_1 \rangle_{\CT(E'_p)} = -1$ for a $4$-covering $D_2 \in \Sel_4(E'_p/\Q)$ lifting $[g_2] \bmod E'_p(\Q)[2]$. Because the Cassels--Tate pairing induced on the $2$-dimensional $\F_2$-space $2\Sel_4(E'_p/\Q)/E'_p(\Q)[2]$ is alternating ($\langle u, u \rangle = +1$) and takes the value $-1$ on $([g_2], e'_1)$, it is non-degenerate: every nontrivial element $u \in \{[g_2],\; e'_1,\; [g_2] + e'_1\}$ pairs to $-1$ with either $e'_1$ or $[g_2]$ (specifically $\langle [g_2] + e'_1, e'_1 \rangle = \langle [g_2], e'_1 \rangle = -1$), so none of the three lifts to $4\Sel_8(E'_p/\Q)$. Thus $4\Sel_8(E'_p/\Q) \subseteq E'_p(\Q)[2]$, whence $\operatorname{rank} E'_p(\Q) = \operatorname{rank} E_p(\Q) = 0$ and $\Sha(E'_p/\Q)[2^\infty] \cong (\Z/4\Z)^2$. By Lemma~\ref{lem:isog_shift}, $\Sha(E_p/\Q)[2^\infty] \cong (\Z/8\Z)^2$ ($a = 3$) unconditionally.
+
+To construct $D_2 = \{F_2 = G_2 = 0\} \subset \PP^3_\Q$ without solving over general degree-$4$ fields, we apply $6$-dimensional $\Z[i]$-LLL conic minimization (Cremona--Simon over $\Z[i]$) to the conjugate-sign binary quartic $g_2^{(-)}(u, v)$ obtained from~\eqref{eq:g2_q0} with $(a, -b)$ in place of $(a, b)$ (leading coefficient $\alpha^{(-)} = (a - 1)^2 + (b + 1)^2$, defining the quartic field $M_2 = \Q[y]/(y^4 - 2(a+b)y^2 + 2p)$, non-isomorphic to $L_4 = \Q[y]/(y^4 - 2(a-b)y^2 + 2p)$ of Theorem~\ref{thm:L4}(3) yet sharing the same $D_4$ Galois closure and representing the same coset $[g_2^{(-)}] \equiv [g_2] \pmod{\delta(E'_p(\Q)[2])}$ in $\Sel_2(E'_p/\Q)/E'_p(\Q)[2]$, hence the same class in $\Sha(E'_p/\Q)$ and the same Cassels--Tate pairing; note that the $\alpha$-cancellation of Theorem~\ref{thm:L4}(3) applies to $g_2^{(+)}$ with $a, b > 0$, whereas the $\Z[i]$-LLL construction of $D_2$ operates directly on $g_2^{(-)}$). This yields an everywhere locally soluble quadric intersection $F_2(x) = x^T S_1 x = 0$, $G_2(x) = x^T S_2 x = 0$ whose characteristic quartic $F(X) = \det(X S_1 + S_2)$ is $\Q$-equivalent to $g_2^{(-)}$ with $I(F)/I(E'_p) = \mu^4$, $J(F)/J(E'_p) = \mu^6$, where $\mu^2 = \mathrm{scale}_\phi \in \Q^{\times 2}$ is verified to be a rational square in all $40/40$ cases (confirming that $D_2$ is a $4$-covering of $E'_p$ itself and not of a quadratic twist).
+
+\emph{2. Pushout form $f_K$, application of Lemma~\ref{lem:ct16_etale}, and self-verification.}
+Let $\Gamma_1 = \lambda_1 S_1 + S_2$ be a singular cone in the pencil defined over the totally complex quartic field $M_2 = \Q[y]/(y^4 - 2 d_r y^2 + 2p)$ ($d_r = a + b$, $d_i = a - b$, $d_r^2 + d_i^2 = 2p$, so $\Q(i) \subset M_2$ while $K = \Q(\sqrt{2p}) \not\subset M_2$). Solving the smooth-point conic on $\Gamma_1$ over $M_2$ (via a norm equation from the degree-$8$ field $L_8 = M_2(\sqrt{D_{\mathrm{red}}})$) produces an exact point $P_1 \in \Gamma_1(M_2)$, vertex $V_1$, ruling line $L_1 = \overline{V_1 P_1}$, and tangent plane $\ell_1 \in M_2[x_0, x_1, x_2, x_3]$ verified directly by $\Gamma_1 P_1 \propto \ell_1$ and $\ell_1(V_1) = \ell_1(P_1) = 0$.
+
+Pass to the $D_4$ Galois closure $\widetilde{M}_2 := M_2(\sqrt{2p})$, whose four roots of $y^4 - 2d_r y^2 + 2p = 0$ are $\pm s, \pm s'$ with $s s' = \varepsilon\sqrt{2p} \in K$ ($\varepsilon \in \{\pm 1\}$ pinned uniquely by matching the Ferrari resolvent $\phi_F$ to the $K$-root $\phi_K = 4(p + 2) + 24\sqrt{2p}$ of $E'_p$) and $(s + s')^2 = \beta_2 := 2(d_r + \varepsilon\sqrt{2p}) \in K$. Then $L_2 := K(\sqrt{\beta_2}) = \Q(s + s') \subset \widetilde{M}_2$ is the fixed field of the involution $\sigma \in \Gal(\widetilde{M}_2/L_2)$ exchanging $s \leftrightarrow s'$ and pairing $(V_1, \sigma(V_1))$ to $T'_\theta \in E'_p(K)[2]$. Hence $\ell_1\sigma(\ell_1) = A + \sqrt{\beta_2}\,B \in L_2[x_0, x_1, x_2, x_3]$ with $A, B \in K[x_0, x_1, x_2, x_3]$. Because the Galois orbit $\{L_1, L_2, L_3, L_4\}$ of the four ruling lines is $\Q$-rational, the $8 \times 10$ linear system over $\Q$ enforcing vanishing on $L_1$ has a $3$-dimensional kernel $\langle F_2, G_2, Q \rangle$ for a $\Q$-rational quadratic form $Q \in \Q[x_0, x_1, x_2, x_3]$. Since $N_{L_2/K}(\ell_1\sigma(\ell_1)) = N_{M_2/\Q}(\ell_1)$ vanishes to order~$2$ along the four conjugate ruling lines, there is a unique $c_Q \in \Q_{>0}^\times$ satisfying~\eqref{eq:ABQ}, verified by exact rank equality in $\operatorname{Sym}^4(\Q^4)$ (a $35 \times 21$ exact linear system).
+
+Solving the diagonal conic $r_K^2 - \beta_2 s_K^2 = c_Q t_{0, K}^2$ over $K = \Q(\sqrt{2p})$ (via \texttt{rnfisnorm} in degree~$4$ over~$\Q$, self-verified by exact equality) yields $f_K(x) = 2(r_K A + \beta_2 s_K B + c_Q t_{0, K} Q)$. Multiplying $(r_K + \sqrt{\beta_2}\,s_K)(A + \sqrt{\beta_2}\,B)$ shows its $L_2/K$-norm is $(c_Q t_{0, K} Q)^2$, whence on $D_2$,
+\begin{equation}\label{eq:fK_sq}
+  f_K(x) \;=\; \Bigl(\sqrt{(r_K + \sqrt{\beta_2}\,s_K)\,\ell_1\sigma(\ell_1)} + \sqrt{(r_K - \sqrt{\beta_2}\,s_K)\,\overline{\ell_1\sigma(\ell_1)}}\Bigr)^{\!2},
+\end{equation}
+so $\operatorname{div}_{D_2}(f_K) = 2\mathfrak{b}_4$ is an even $K$-rational divisor representing $T'_\theta \in E'_p(K)[2]$ on $D_2$. Applying Lemma~\ref{lem:ct16_etale} yields~\eqref{eq:CT16}. Only places above $\{2, p, q\}$, primes dividing $x$ (from $N_{K/\Q}(\alpha_1^-) = qx^2$), primes of bad reduction of the model $(S_1, S_2)$ (dividing $\mathrm{scale}_\phi$), and primes dividing all $3 \times 3$ minors of $[F_2; G_2; f_K]$ can contribute, while both real places contribute $+1$ because $q\alpha_1^-$ is totally positive in $K$.
+
+\emph{3. Exhaustive execution and GRH-free $|\Sel_{\mathrm{fake}}| = 0$ certification on all $24/24$ primes with $a = 3$.}
+Executing this procedure across all $40$ curves surviving $8$-Selmer in $p \le 50{,}000$ (\texttt{run\_16selmer.py}, census in \texttt{census\_16selmer\_50k.json}; median $67.1\,$s/curve) yields $24$ curves with $\CT_{16} = -1$ and $16$ curves with $\CT_{16} = +1$ (all $14$ analytic-rank-$2$ curves of Joshi's Table~5.2.2 plus $p = 19753, 27409$), matching $40/40$ analytic ground-truth values. As a completely independent second proof on \emph{every} one of the $24$ primes with $a = 3$, \texttt{certify\_\allowbreak a3\_\allowbreak all24\_\allowbreak selfake.py} runs \texttt{pari.bnfcertify(M2\_bnf)} (returning~$1$ on all $24/24$ quartic fields $M_2$, certifying class and unit groups unconditionally without GRH) and enforces exact local-image completeness $\#\operatorname{im}_v = \sqrt{\#H_v}$ (by local Tate duality, maximal isotropy of the local Kummer image in $H_v := \ker(N_{M_{2,v}/\Q_v} : M_{2,v}^\times/(M_{2,v}^{\times 2}\Q_v^\times) \to \Q_v^\times/\Q_v^{\times 2})$) at every $v \in S_{\mathrm{bad}}$ using CFS minimization of $(S_1, S_2)$ at $v = q$ and extra bad primes. For example, on $p = 2113$ ($M_2 = \Q[y]/(y^4 - 130y^2 + 4226)$), $\sqrt{\#H_v} = 2$ at $v \in \{2, 29, 2111, 2113\}$ and $4$ at $v = 2141$, and the $64$ global norm/$\mathrm{Cl}/2$ candidates drop to $32$ at $v = 2$, $16$ at $v = 29$, and $0$ at $v = 2111$. In all $24/24$ cases (archived in \texttt{a3\_\allowbreak all24\_\allowbreak selfake\_\allowbreak zero.json}), $|\Sel_{\mathrm{fake}}^{(2)}(D_2/\Q)| = 0$, proving unconditionally that $[D_2]$ has no everywhere-locally-soluble $8$-covering lift.
+\end{proof}
+
+%==============================================================================
+\section{Proof of Theorem~\ref{thm:C8} and Proposition~\ref{prop:32selmer}}\label{sec:C8}
+%==============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:C8}]
+Following Stamminger~\cite[Chapter~5]{Stamminger2005}, any everywhere locally soluble $2$-covering of $D_2$ is parametrized by a class $\xi \in \Sel_{\mathrm{fake}}^{(2)}(D_2/\Q) \subseteq M_2^\times/(M_2^{\times 2}\Q^\times)$ with $N_{M_2/\Q}(\xi) \in c_Q \Q^{\times 2}$, represented by the explicit curve $C_8^\pm = \{\mathcal{G}_1 = \mathcal{G}_2 = \mathcal{G}_3^\pm = 0\} \subset \PP^3_\Q$ in~\eqref{eq:C8_eqs}. Since $M_{\ell_1} \in \mathrm{GL}_4(\Q)$ (representing $\ell_1$ in the power basis $\{1, s, s^2, s^3\}$ of $M_2$) is invertible, $r(y) := M_{\ell_1}^{-1}(\xi Y^2)$ satisfies $\ell_1(r(y)) = \xi Y^2$ identically, and $Q(r(y)) = \pm a_\xi N_{M_2/\Q}(Y)$ on $C_8^\pm$.
+
+For both $p = 19753$ and $p = 27409$, we fix deterministic models in \texttt{certify\_\allowbreak C8\_\allowbreak all16\_\allowbreak full.py} (\texttt{pari.setrand(1)} per prime), where \texttt{pari.bnfcertify(M2\_bnf)} returns~$1$, certifying the class and unit groups of $M_2$ unconditionally. Enforcing the exact local-image completeness criterion $\#\operatorname{im}_v = \sqrt{\#H_v}$ at every $v \in S_{\mathrm{bad}}$ (minimizing $(S_1, S_2)$ at $v = q$ to recover both classes of $D_2(\Q_q)$, with verified sizes $\{2, 4, 2, 2, 2\}$ for $p = 19753$ and $\{2, 4, 2, 2\}$ for $p = 27409$) yields exactly $|\Sel_{\mathrm{fake}}^{(2)}(D_2/\Q)| = 4$ classes $\xi_1, \dots, \xi_4$ for each prime, in agreement with~\cite[Corollary~6.2.7]{Stamminger2005}. By construction, each global candidate $\xi \in M_2^\times$ is constrained so that at every prime ideal $\mathfrak{p}$ of $M_2$ above any $v \notin S_{\mathrm{bad}}$, the valuation parity $v_{\mathfrak{p}}(\xi) \bmod 2$ matches the valuation parity of the ideal content of $\ell_1$ (the ideal $I_{\mathrm{odd, good}}$ in \texttt{stamminger\_C8.py}). Consequently, for every prime $v \notin S_{\mathrm{bad}}$, $E'_p$ has good reduction and the $E'_p$-torsor $C_8^\pm$ is unramified over $\Q_v$~\cite[Chapter~5 and Corollary~6.2.8]{Stamminger2005}, whence $C_8^\pm(\Q_v) \neq \emptyset$ by Lang's theorem ($H^1(\F_v, E'_p) = 0$) and Hensel's lemma---independently of any apparent primes of singular reduction of the explicit projective model~\eqref{eq:C8_eqs}. At $v = 2$ (where $2$ is totally ramified in $M_2$, $e = 4$, $f = 1$), exhaustive Hensel lifting on $D_2(\Q_2)$ together with exact discrete-logarithm square roots in $\mathcal{O}_{M_2}/\mathfrak{p}_2^9$ certifies $2$-adic points on \emph{both} components $C_8^+$ and $C_8^-$ for every $\xi_1, \dots, \xi_4$ at both $p = 19753$ and $p = 27409$ (matching~\cite[Corollary~6.2.8]{Stamminger2005}); local solubility on both components $\pm$ is likewise certified by Hensel lifting at every odd prime in $S_{\mathrm{bad}}$, every prime $\le 10^6$ dividing $\det(M_{\ell_1})$, and every prime dividing $c_Q$ (specifically all $13$ primes $\{2, 5, 11, 13, 17, 23, 59, 101, 151, 173, 19751, 19753, 198586886677\}$ for $p = 19753$ and all $13$ primes $\{2, 3, 17, 23, 113, 137, 269, 701, 5233, 27407, 27409, 60647, 329111\}$ for $p = 27409$). At $v = \infty$, $M_2 = \Q[y]/(y^4 - 2d_r y^2 + 2p)$ is totally complex ($d_r^2 - 2p = -d_i^2 < 0$), so $M_2 \otimes \R \cong \C \times \C$, every nonzero element is a square, and $N_{M_2/\Q}(Y) > 0$ identically; direct sampling of real points on $D_2(\R)$ verifies that $Q(P_\R)$ attains both positive and negative values for both primes, certifying $C_8^\pm(\R) \neq \emptyset$. Hence all $8$ fixed coverings $C_8^\pm$ for $p = 19753$ and all $8$ fixed coverings $C_8^\pm$ for $p = 27409$ ($16$ curves in total, with complete defining data $(S_1, S_2, \ell_1, Q, c_Q, \xi, a_\xi)$ recorded in \texttt{C8\_\allowbreak certified\_\allowbreak all16\_\allowbreak a4.json}) are everywhere locally soluble.
+
+Finally, PARI/GP's \texttt{lfun} gives $L(E_{19753}, 1) = 5.722480214218\ldots > 0$ and $L(E_{27409}, 1) = 4.857929023761\ldots > 0$. By Gross--Zagier--Kolyvagin~\cite{GrossZagier1986,Kolyvagin1989}, $\operatorname{rank} E_p(\Q) = \operatorname{rank} E'_p(\Q) = 0$ and $\#\Sha(E_p/\Q) < \infty$ unconditionally. Since $\CT_{16}(E_p) = +1$ (Theorem~\ref{thm:16selmer}), $[D_2] \in \Sha(E'_p/\Q)[4]$ lifts to $\Sha(E'_p/\Q)[8]$; thus $\Sha(E'_p/\Q)[2^\infty] \supseteq (\Z/8\Z)^2$ (by alternatingness of the Cassels--Tate pairing) and $\Sha(E_p/\Q)[2^\infty] \supseteq (\Z/16\Z)^2$ by Lemma~\ref{lem:isog_shift}. Consequently, every one of the $16$ everywhere-locally-soluble curves $C_8^\pm$ satisfies $C_8^\pm(\Q) = \emptyset$, providing explicit Hasse-principle counterexamples in $\PP^3_\Q$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:32selmer}]
+\emph{1.} Direct substitution verifies that $P_1 = (-\sqrt{2p},\; i\sqrt{p}(\sqrt{2p} + 2))$ and $P_2 = (2 + i\sqrt{2q},\; \sqrt{q}(\sqrt{2q} - 2i))$ lie on $E_p$ and satisfy $2P_1 = (0, 0)$ and $2P_2 = (2, 0)$ (since $x(P_1) = -\sqrt{2p}$ and $x(P_2) - 2 = i\sqrt{2q}$ satisfy the standard $2$-division formula $x - e_i = \pm\sqrt{(e_i - e_j)(e_i - e_k)}$). Evaluating the action of $\sigma_i, \sigma_2, \sigma_p, \sigma_q$ on the $16$ points $aP_1 + bP_2$ ($a, b \in \Z/4\Z$) yields~\eqref{eq:Ep4_mats}, which lie in $\ker(\mathrm{GL}_2(\Z/4\Z) \to \mathrm{GL}_2(\F_2))$. For any local subgroup $U_w = \langle [c_1], \dots, [c_{d_w}] \rangle \subseteq H^1(\Q_w, M)$, the connecting homomorphism of $0 \to M \to E_w \to (\Z/2^m\Z)^{d_w} \to 0$ sends the $i$-th standard basis vector of $(\Z/2^m\Z)^{d_w}$ to $[c_i]$ (lifting $(0, e_i)$ gives $g(0, e_i) - (0, e_i) = (c_i(g), 0)$), so by exactness of Galois cohomology $U_w = \ker(H^1(\Q_w, M) \to H^1(\Q_w, E_w))$. Local dimensions on $E'_p$ follow from Kodaira types $I_1$ at $p$ ($c_p = 1$, $d_p = 1$), $I_4$ at $q$ ($c_q = 4$, $d_q = 2$), real component count ($d_\infty = 1$), and $|E'_p(\Q_2)[4]| = 4$ ($d_2 = 2$).
+
+\emph{2.} On $C_8^\pm$, $\ell_1(r(y)) = \xi Y^2$ gives $A(r(y)) + \sqrt{\beta_2}\,B(r(y)) = (\xi_A + \sqrt{\beta_2}\,\xi_B)(Y_A + \sqrt{\beta_2}\,Y_B)^2$, while $Q(r(y)) = \pm a_\xi(Y_A^2 - \beta_2 Y_B^2)$ and $\gamma_0^2 - \beta_2\gamma_1^2 = (r_K^2 - \beta_2 s_K^2)(\xi_A^2 - \beta_2 \xi_B^2) = (c_Q t_{0, K}^2)(c_Q a_\xi^2) = S^2$. Substituting into~\eqref{eq:fK} gives
+\[
+  f_K\bigl(r(y)\bigr) \;=\; 2\bigl((\gamma_0 \pm S) Y_A^2 + 2\beta_2 \gamma_1 Y_A Y_B + \beta_2(\gamma_0 \mp S) Y_B^2\bigr).
+\]
+Multiplying by $(\gamma_0 \pm S)$ and using $(\gamma_0 \pm S)(\gamma_0 \mp S) = \gamma_0^2 - S^2 = \beta_2 \gamma_1^2$ yields~\eqref{eq:pullback_C8} identically! Finally, if $D_1, D_2 \in \Sel_4(E'_p/\Q)$ lift $e'_1, e'_2$ (so $2[D_1] = [e'_1]$, $2[D_2] = [e'_2]$) and $C_8 \in \Sel_8(E'_p/\Q)$ satisfies $2[C_8] = [D_2]$, then bilinearity of the Cassels--Tate pairing gives $\langle [C_8], e'_1 \rangle_{\CT} = \langle [C_8], 2[D_1] \rangle_{\CT} = \langle 2[C_8], [D_1] \rangle_{\CT} = \langle [D_2], [D_1] \rangle_{\CT}$, proving~\eqref{eq:ct32_bilin}.
+\end{proof}
+
+\begin{remark}[Why $h_K^\pm$ does not evaluate $\CT_{32}$ directly, and the remaining $M_4$/$M_8$ obstruction]\label{rem:32obs}
+Because $\operatorname{div}_{D_2}(f_K) = 2\mathfrak{b}_4$ is even on $D_2$, taking the square root in~\eqref{eq:pullback_C8} leaves $\operatorname{div}_{C_8^\pm}(h_K^\pm) = \phi_8^*(\mathfrak{b}_4)$ of \emph{multiplicity~$1$} rather than $2\mathfrak{c}_8$ (confirmed numerically on $p = 4273$, where $(h_K^-(y_2), q\alpha_1^-)_2$ and $(h_K^+(y_{29}), q\alpha_1^-)_{29}$ take both signs $\pm 1$ as $y_v$ varies in $C_8^\pm(\Q_v)$). Obtaining an even divisor $2\mathfrak{c}_8$ for a purely algebraic upper bound $b_5 = b_4 = 8$ on $p = 19753, 27409$ without $L$-functions requires explicitly trivializing either $A_8 \cong M_8(K)$ (in $\langle [C_8], e'_1 \rangle_{\CT}$) or $A_4 \cong M_4(L)$ (in $\langle [D_2], [D_1] \rangle_{\CT}$ via~\eqref{eq:ct32_bilin}) in characteristic~$0$---a routine currently unimplemented in PARI/GP (\texttt{algsplit} is finite-field only) and in Magma's \texttt{CasselsTatePairing}.
+\end{remark}
+
+%==============================================================================
+\section{Computational certificates and tables}\label{sec:tables}
+%==============================================================================
+
+All algebraic identities and computational certificates in Theorems~\ref{thm:L4}--\ref{thm:thick}, Corollary~\ref{cor:100pct}, and Proposition~\ref{prop:32selmer} are reproduced by the standalone companion scripts and JSON certificates:
+\begin{itemize}\setlength{\itemsep}{1pt}\raggedright\small
+  \item \emph{Scripts:} \texttt{verify\_artigo9\_16selmer.py}, \texttt{run\_16selmer.py}, \texttt{certify\_C8\_all16\_full.py}, \texttt{certify\_a3\_all24\_selfake.py}, \texttt{certify\_rank1\_odd\_365.py}.
+  \item \emph{Certificates:} \texttt{census\_16selmer\_50k.json}, \texttt{C8\_certified\_all16\_a4.json}, \texttt{a3\_all24\_selfake\_zero.json}, \texttt{rank2\_new\_generators\_31849\_34129\_47713.json}, \texttt{rank1\_odd\_365\_generators.json}.
+\end{itemize}
+Table~\ref{tab:complete_50k} summarizes the complete $2$-, $4$-, $8$-, and $16$-Selmer classification across all $704$ twin primes $7 \le p \le 50{,}000$; Table~\ref{tab:a3_list} lists all $24$ newly proved $a = 3$ curves and the two $a \ge 4$ curves; and Table~\ref{tab:thick} records the thickened Frey transfer results for $q_0 > 1$.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Complete unconditional classification of $E_p : y^2 = x(x - 2)(x - p)$ across all $165$ twin primes $p \equiv 1 \pmod 8$, $p \le 50{,}000$ (Joshi's range~\cite{Joshi2025}).}\label{tab:complete_50k}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Descent level & Count & Share & Cumulative alg. & Unconditional conclusion \\
+\midrule
+$4$-Selmer ($a = 1$)~\cite{Arzeno2026A8} & $82$ & $49.70\%$ & $82/165$ ($49.70\%$) & $\operatorname{rank}=0,\; \Sha[2^\infty]\cong(\Z/2\Z)^2$ \\
+$8$-Selmer ($a = 2$)~\cite{Arzeno2026A8} & $43$ & $26.06\%$ & $125/165$ ($75.76\%$) & $\operatorname{rank}=0,\; \Sha[2^\infty]\cong(\Z/4\Z)^2$ \\
+$16$-Selmer ($a = 3$, Thm.~\ref{thm:16selmer}) & $24$ & $14.55\%$ & $\mathbf{149/165}$ ($\mathbf{90.30\%}$) & $\operatorname{rank}=0,\; \Sha[2^\infty]\cong(\Z/8\Z)^2$ \\
+$C_8$ + GZK ($a \ge 4$, Thm.~\ref{thm:C8}) & $2$ & $1.21\%$ & --- & $\operatorname{rank}=0,\; \Sha[2^\infty]\supseteq(\Z/16\Z)^2$ \\
+Rank~$2$ (Cor.~\ref{cor:100pct}, $4$-descent) & $14$ & $8.48\%$ & --- & $\operatorname{rank}=2$ (all $14/14$ certified) \\
+\midrule
+\textbf{Total ($p \equiv 1 \pmod 8$)} & $\mathbf{165}$ & $\mathbf{100.00\%}$ & $\mathbf{149/165}$ alg.\ & $\mathbf{165/165}$ ($\mathbf{100\%}$) exact ranks \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{All $40$ twin primes $p \equiv 1 \pmod 8$, $p \le 50{,}000$ surviving $8$-Selmer, classified by Theorem~\ref{thm:16selmer}, Theorem~\ref{thm:C8}, and Corollary~\ref{cor:100pct}.}\label{tab:a3_list}
+\begin{tabular}{@{}lp{9.8cm}@{}}
+\toprule
+Class & Twin primes $p$ ($q = p - 2$ prime) \\
+\midrule
+$\CT_{16} = -1$ ($a = 3$, $24$ curves; & $2113,\ 2593,\ 4801,\ 4969,\ 5233,\ 8089,\ 10009,\ 11353,\ 14449,\ 18313,$ \\
+$\Sha[2^\infty] \cong (\Z/8\Z)^2$ proved) & $19081,\ 20641,\ 23689,\ 27529,\ 31081,\ 31153,\ 33769,\ 34513,\ 35593,$ \\
+& $36529,\ 38329,\ 39241,\ 41761,\ 42409$. \\
+\midrule
+$\CT_{16} = +1$, $C_8(\Q) = \emptyset$ ($a \ge 4$, & $19753\ \bigl(L(E,1)=5.72248\ldots,\ \#\Sha_{\mathrm{an}}=256,\ 8\text{ els.\ }C_8^\pm\bigr),$ \\
+$2$ curves; $\Sha[2^\infty] \supseteq (\Z/16\Z)^2$) & $27409\ \bigl(L(E,1)=4.85793\ldots,\ \#\Sha_{\mathrm{an}}=256,\ 8\text{ els.\ }C_8^\pm\bigr)$. \\
+\midrule
+$\CT_{16} = +1$, $\operatorname{rank} = 2$ ($14$ curves; & $4273,\ 5641,\ 15361,\ 20233,\ 21601,\ 26713,\ 31849,\ 33289,$ \\
+all $14/14$ certified, Cor.~\ref{cor:100pct}) & $34129,\ 42073,\ 44281,\ 46273,\ 47353,\ 47713$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Law~$1 = +1$ analytic scan and closed-form $L_4^{(q_0)}$ transfer on the thickened Frey family $E^{(p, q_0)}$ ($q_0 > 1$, Theorem~\ref{thm:thick}).}\label{tab:thick}
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$q_0$ & $p <$ & $\mathrm{rk}_{\mathrm{an}}\ge 2$ & $a_{\mathrm{an}}=2$ & $a_{\mathrm{an}}=3$ & Highlight triple & $L_4^{(q_0)}$ (unram.\ at $p$) \\
+\midrule
+$5$ & $14{,}000$ & $14$ & $8$ & $\mathbf{1}$ & $(967, 5, 977)$ ($a_{\mathrm{an}}=2$) & $\Q(i,\sqrt{-97 + 19i})$ \\
+$5$ & --- & --- & --- & $\mathbf{a_{\mathrm{an}}=3}$ & $\mathbf{(7927, 5, 7937)}$ & $\Q(i,\sqrt{271 - 77i})$ \\
+$13$ & $8{,}500$ & $6$ & $7$ & $0$ & $(167, 13, 193)$ ($a_{\mathrm{an}}=2$) & $\Q(i,\sqrt{-23 - 67i})$ \\
+$17$ & $7{,}000$ & $8$ & $4$ & $0$ & $(1567, 17, 1601)$ ($a_{\mathrm{an}}=2$) & $\Q(i,\sqrt{125 + 197i})$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Arzeno2026A7}
+L.~Arzeno, \emph{Exact $4$-Selmer Cassels--Tate laws in $\Q(\zeta_8)$, positive-density non-trivial $\Sha[2^\infty] \cong (\Z/2\Z)^2$, and $75\%$ exact $2^\infty$-Selmer corank $\le 1$ on thickened Frey prime triples}, Zenodo preprint (\texttt{doi:10.5281/zenodo.25648943}), December 2026.
+
+\bibitem{Arzeno2026A8}
+L.~Arzeno, \emph{Explicit $4$-Selmer and $8$-Selmer descent on the twin-prime elliptic curve $y^2 = x(x - 2)(x - p)$: Barrucand--Cohn reciprocity, non-trivial $\Sha[2^\infty]$, and certificates up to $200{,}897$-digit conductors}, Zenodo preprint (\texttt{doi:10.5281/zenodo.25649329}), December 2026.
+
+\bibitem{Cassels1965}
+J.~W.~S.~Cassels, \emph{Arithmetic on curves of genus~$1$. VIII. On conjectures of Birch and Swinnerton-Dyer}, J. Reine Angew. Math. \textbf{217} (1965), 180--199.
+
+\bibitem{Cassels1998}
+J.~W.~S.~Cassels, \emph{Second descents for elliptic curves}, J. Reine Angew. Math. \textbf{494} (1998), 101--127.
+
+\bibitem{Chen2026}
+R.~Chen, \emph{On the algebraic and analytic ranks of the twin-prime elliptic curve $y^2 = x(x - 2)(x - p)$}, arXiv:2610.09370, October 2026.
+
+\bibitem{CFOSS2015}
+J.~E.~Cremona, T.~A.~Fisher, C.~O'Neil, D.~Simon, and M.~Stoll, \emph{Explicit $n$-descent on elliptic curves. III. Algorithms}, Math. Comp. \textbf{84} (2015), no.~292, 895--922; arXiv:1107.3516.
+
+\bibitem{Fisher2017}
+T.~Fisher, \emph{Higher descents on an elliptic curve with a rational $2$-torsion point}, Math. Comp. \textbf{86} (2017), no.~307, 2493--2518; arXiv:1509.03234.
+
+\bibitem{Fisher2022}
+T.~Fisher, \emph{On binary quartics and the Cassels--Tate pairing}, Res. Number Theory \textbf{8} (2022), art.~74; arXiv:2208.14977.
+
+\bibitem{GrossZagier1986}
+B.~H.~Gross and D.~B.~Zagier, \emph{Heegner points and derivatives of $L$-series}, Invent. Math. \textbf{84} (1986), no.~2, 225--320.
+
+\bibitem{Hatley2009}
+J.~Hatley, \emph{On the rank of the elliptic curve $y^2 = x(x - p)(x - 2)$}, arXiv:0909.1614, September 2009.
+
+\bibitem{Joshi2025}
+K.~Joshi, \emph{On the analytic rank of the twin prime elliptic curve $y^2 = x(x - 2)(x - p)$}, arXiv:2508.12340, August 2025.
+
+\bibitem{Kolyvagin1989}
+V.~A.~Kolyvagin, \emph{Finiteness of $E(\Q)$ and $\Sha(E, \Q)$ for a subclass of Weil curves}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{52} (1988), no.~3, 522--540; English transl., Math. USSR-Izv. \textbf{32} (1989), no.~3, 523--541.
+
+\bibitem{OpenAI2026SBSD}
+OpenAI, \emph{Synthetic arithmetic cohomology II. Comparison to Galois cohomology}, \texttt{github.com/openai/math} (PR~\#11), December 2026.
+
+\bibitem{QiuZhang2001}
+D.~Qiu and X.~Zhang, \emph{Mordell--Weil groups and Selmer groups of twin-prime elliptic curves}, Sci. China Ser.~A \textbf{45} (2002), no.~11, 1372--1380; arXiv:math/0103243.
+
+\bibitem{Stamminger2005}
+S.~Stamminger, \emph{Explicit $8$-Descent on Elliptic Curves}, Ph.D. thesis, International University Bremen, December 2005.
+
+\end{thebibliography}
+
+\end{document}
