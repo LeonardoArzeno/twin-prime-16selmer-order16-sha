@@ -1,10 +1,10 @@
 # Explicit 16-Selmer Descent, Closed-Form Quartic Splitting, and Order-16 Elements of Sha on Twin-Prime and Thickened Frey Elliptic Curves
 
 **Author:** Leonardo Arzeno ([ORCID 0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))  
-**Date:** December 27, 2026 (`v1.0.0`)  
+**Date:** December 27, 2026 (`v1.0.1`)  
 **MSC 2020:** `Primary 11G05; Secondary 11G40, 11R16, 11Y50`  
 **Repository:** https://github.com/LeonardoArzeno/twin-prime-16selmer-order16-sha  
-**Zenodo DOI:** [10.5281/zenodo.25698283](https://doi.org/10.5281/zenodo.25698283) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25698283.svg)](https://doi.org/10.5281/zenodo.25698283)
+**Zenodo DOI:** [10.5281/zenodo.25700041](https://doi.org/10.5281/zenodo.25700041) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25700041.svg)](https://doi.org/10.5281/zenodo.25700041)
 
 ## Overview
 
@@ -19,12 +19,12 @@ Pushes explicit descent on the twin-prime elliptic curve $E_p : y^2 = x(x - 2)(x
 
 Companion to Artigo 7 ([doi:10.5281/zenodo.25648943](https://doi.org/10.5281/zenodo.25648943)) and Artigo 8 ([doi:10.5281/zenodo.25649329](https://doi.org/10.5281/zenodo.25649329)), building on Cassels (1965, 1998), Gross–Zagier (1986), Kolyvagin (1989), Qiu–Zhang (2001), Stamminger (2005), Cremona–Fisher–O'Neil–Simon–Stoll (2015), and Fisher (2017, 2022). AI coding and writing assistants were used during computation, code generation, and manuscript drafting; all theorems, proofs, and computational certificates were independently audited and verified.
 
-## Repository Contents & MD5 Checksums (`v1.0.0`)
+## Repository Contents & MD5 Checksums (`v1.0.1`)
 
 | File | Size (bytes) | MD5 |
 |---|---:|---|
-| `paper/Artigo9_Explicit_16Selmer_Order16_Sha_TwinPrime_Frey_Curves.pdf` | 637,275 | `82860E95353F7D55CFB453BE048BE059` |
-| `paper/Artigo9_Explicit_16Selmer_Order16_Sha_TwinPrime_Frey_Curves.tex` | 68,093 | `2C7F6C3645400619819F180077865E03` |
+| `paper/Artigo9_Explicit_16Selmer_Order16_Sha_TwinPrime_Frey_Curves.pdf` | 641,554 | `8B53A4E1E814C9305943D76D5B1DB26F` |
+| `paper/Artigo9_Explicit_16Selmer_Order16_Sha_TwinPrime_Frey_Curves.tex` | 70,538 | `056C7512511C00292B7AE1C8CEEC0265` |
 | `scripts/C8_certified_all16_a4.json` | 54,771 | `AD67A6C663204B0E01B4B3B7921779DD` |
 | `scripts/a3_all24_selfake_zero.json` | 18,999 | `719E402F6C74AB4E7742B66E3D32CD3A` |
 | `scripts/census_16selmer_50k.json` | 5,295 | `874D9F0AE85AD004D2D6E954BE337F0B` |
